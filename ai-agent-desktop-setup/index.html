@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent 桌面版基礎設定指南｜Abby 陪你簡單用 AI</title>
+  <meta name="description" content="研習實作講義：Antigravity、Claude、ChatGPT 桌面版安裝後必調的安全與順手設定，附實機截圖、可複製的基礎設定文字與 1 分鐘檢查表。">
+  <link rel="canonical" href="https://abbyaisimple.com/ai-agent-desktop-setup/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/abby-app-icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/abby-brand.css">
+  <style>
+    :root {
+      --warn-red: #D9383A;
+      --warn-bg: #FDF1F1;
+      --warn-border: #F5C6C7;
+      --safe-green: #2F7D5B;
+      --safe-bg: #EEF7F2;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body.abby {
+      margin: 0;
+      background: var(--abby-bg);
+      color: var(--abby-ink);
+      overflow-x: clip;
+    }
+    .hero-grid > *,
+    .principles-grid > *,
+    .shortcut-strip > *,
+    .guide-card-body > *,
+    .macos-grid > *,
+    .callout-row > * {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    /* Sticky Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--abby-line);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--abby-ink);
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link img { width: 32px; height: 32px; display: block; }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--abby-r-pill);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--abby-muted);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background .18s, color .18s, border-color .18s;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: var(--abby-lav-soft);
+      color: var(--abby-indigo);
+    }
+
+    /* Layout Container */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--abby-line);
+      background: linear-gradient(180deg, #FAFAFC 0%, #FFFFFF 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--abby-muted);
+      margin-bottom: 24px;
+      max-width: 56ch;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Legend & Progress Box */
+    .hero-panel {
+      background: var(--abby-bg);
+      border: 1px solid var(--abby-line);
+      border-radius: var(--abby-r-lg);
+      padding: 24px;
+      box-shadow: var(--abby-shadow-1);
+    }
+    .hero-panel h3 {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: var(--abby-indigo);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+    }
+    .legend-item + .legend-item {
+      border-top: 1px solid var(--abby-line);
+    }
+    .badge-sample {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-family: var(--abby-font-num);
+      font-weight: 700;
+      font-size: 13px;
+      flex: none;
+      margin-top: 2px;
+    }
+    .badge-warn { background: var(--warn-red); color: #FFFFFF; }
+    .badge-tip  { background: var(--abby-apricot); color: var(--abby-ink); }
+    .legend-item strong { display: block; font-size: 14px; line-height: 1.4; }
+    .legend-item span { font-size: 13px; color: var(--abby-muted); line-height: 1.5; }
+
+    /* Section Styling */
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--abby-line);
+      scroll-margin-top: 72px;
+    }
+    .section.alt-soft {
+      background: var(--abby-bg-alt);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-num {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--abby-lav-soft);
+      color: var(--abby-indigo);
+      font-family: var(--abby-font-num);
+      font-size: 16px;
+      font-weight: 700;
+      flex: none;
+    }
+    .section-desc {
+      color: var(--abby-muted);
+      margin: 8px 0 0;
+      max-width: 66ch;
+    }
+
+    /* 5 Global Settings Grid */
+    .global-five-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .global-card {
+      grid-column: span 2;
+      background: var(--abby-bg);
+      border: 1px solid var(--abby-line);
+      border-radius: var(--abby-r-md);
+      padding: 20px 22px;
+      box-shadow: var(--abby-shadow-1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .global-card.span-3 {
+      grid-column: span 3;
+    }
+    .global-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .global-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--abby-apricot);
+      color: var(--abby-ink);
+      font-family: var(--abby-font-num);
+      font-weight: 700;
+      font-size: 14px;
+      flex: none;
+    }
+    .global-card h3 { font-size: 17px; line-height: 1.35; }
+    .global-card p { font-size: 14px; color: var(--abby-muted); margin: 0; line-height: 1.65; }
+    .global-where {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--abby-line);
+      font-size: 13px;
+      color: var(--abby-ink);
+      line-height: 1.6;
+    }
+    .global-where strong { color: var(--abby-indigo); }
+    .global-summary-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    /* Copyable Global Prompt Template Card */
+    .template-box {
+      background: var(--abby-bg);
+      border: 1.5px solid var(--abby-lav);
+      border-radius: var(--abby-r-lg);
+      overflow: hidden;
+      box-shadow: var(--abby-shadow-1);
+      margin-bottom: 0;
+    }
+    .template-head {
+      background: var(--abby-lav-soft);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .template-head-title h3 {
+      font-size: 18px;
+      color: var(--abby-indigo);
+      margin-bottom: 2px;
+    }
+    .template-head-title p {
+      font-size: 13.5px;
+      color: var(--abby-muted);
+      margin: 0;
+    }
+    .template-tabs {
+      display: inline-flex;
+      background: #FFFFFF;
+      padding: 4px;
+      border-radius: var(--abby-r-pill);
+      border: 1px solid var(--abby-line);
+      gap: 4px;
+    }
+    .tpl-tab {
+      border: none;
+      background: transparent;
+      color: var(--abby-muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: var(--abby-r-pill);
+      cursor: pointer;
+      transition: background .18s, color .18s;
+    }
+    .tpl-tab:hover {
+      color: var(--abby-indigo);
+    }
+    .tpl-tab.active {
+      background: var(--abby-indigo);
+      color: #FFFFFF;
+    }
+    .template-body {
+      padding: 22px 24px;
+    }
+    .template-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .template-hint {
+      font-size: 13.5px;
+      color: var(--abby-muted);
+    }
+    .template-pre {
+      margin: 0;
+      padding: 18px 20px;
+      background: var(--abby-bg-alt);
+      border: 1px solid var(--abby-line);
+      border-radius: var(--abby-r-md);
+      font-family: var(--abby-font);
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--abby-ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .paste-section-title {
+      margin: 22px 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--abby-indigo);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .paste-where {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .paste-chip {
+      background: var(--abby-bg-alt);
+      border: 1px solid var(--abby-line);
+      border-radius: var(--abby-r-md);
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .paste-chip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .paste-chip-head strong {
+      color: var(--abby-indigo);
+      font-size: 14.5px;
+    }
+    .paste-thumb {
+      border-radius: var(--abby-r-sm);
+      overflow: hidden;
+      border: 1px solid var(--abby-line);
+      background: #141622;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .paste-thumb.is-light {
+      background: #FFFFFF;
+    }
+    .paste-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .paste-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--abby-ink);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .paste-steps li + li { margin-top: 3px; }
+    .copy-btn-done {
+      background: var(--safe-green) !important;
+      color: #FFFFFF !important;
+    }
+    @media (max-width: 960px) {
+      .global-five-grid { grid-template-columns: 1fr; }
+      .global-card, .global-card.span-3 { grid-column: span 1; }
+      .paste-where { grid-template-columns: 1fr; }
+    }
+
+    /* Shortcut Compare Bar */
+    .shortcut-strip {
+      background: var(--abby-apricot-soft);
+      border-radius: var(--abby-r-md);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .sc-item {
+      background: #FFFFFF;
+      border-radius: var(--abby-r-sm);
+      padding: 14px 16px;
+      border: 1px solid rgba(164, 85, 42, 0.14);
+    }
+    .sc-app { font-size: 13px; font-weight: 700; color: var(--abby-indigo); margin-bottom: 6px; }
+    .sc-key {
+      display: inline-block;
+      font-family: var(--abby-font-num);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--abby-ink);
+      background: var(--abby-lav-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .sc-note { font-size: 13px; color: var(--abby-muted); line-height: 1.5; }
+
+    /* Step Cards (Screenshot + Annotated Guide) */
+    .guide-stack {
+      display: grid;
+      gap: 28px;
+    }
+    .guide-card {
+      background: var(--abby-bg);
+      border: 1px solid var(--abby-line);
+      border-radius: var(--abby-r-lg);
+      overflow: hidden;
+      box-shadow: var(--abby-shadow-1);
+    }
+    .guide-card-header {
+      padding: 18px 24px;
+      background: var(--abby-bg-alt);
+      border-bottom: 1px solid var(--abby-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .guide-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .guide-card-header h3 { font-size: 18px; }
+    .path-crumb {
+      font-size: 13px;
+      color: var(--abby-muted);
+      background: #FFFFFF;
+      border: 1px solid var(--abby-line);
+      padding: 4px 12px;
+      border-radius: var(--abby-r-pill);
+      font-family: var(--abby-font-num), var(--abby-font);
+    }
+
+    .guide-card-body {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      padding: 24px;
+      align-items: start;
+    }
+
+    /* Screenshot Frame */
+    .shot-frame {
+      position: relative;
+      border-radius: var(--abby-r-md);
+      overflow: hidden;
+      border: 1px solid var(--abby-line);
+      background: #141622;
+      cursor: zoom-in;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .shot-frame:hover {
+      box-shadow: var(--abby-shadow-2);
+    }
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(28, 31, 51, 0.85);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--abby-r-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    /* Annotation Callout List */
+    .callouts {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .callout-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border-radius: var(--abby-r-sm);
+      border: 1px solid var(--abby-line);
+      background: #FFFFFF;
+    }
+    .callout-row.is-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .callout-row.is-tip {
+      background: #FAFAFC;
+      border-color: var(--abby-line);
+    }
+    .callout-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .callout-head strong {
+      font-size: 15px;
+      color: var(--abby-ink);
+    }
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: var(--abby-r-pill);
+    }
+    .status-off  { background: var(--warn-red); color: #FFFFFF; }
+    .status-on   { background: var(--abby-indigo); color: #FFFFFF; }
+    .status-pick { background: var(--abby-lav-soft); color: var(--abby-indigo); }
+    .callout-row p {
+      font-size: 14px;
+      color: var(--abby-muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Two-column macOS grid */
+    .macos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .macos-card .guide-card-body {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    /* Interactive Checklist */
+    .checklist-panel {
+      background: var(--abby-bg);
+      border: 1px solid var(--abby-line);
+      border-radius: var(--abby-r-lg);
+      padding: 28px;
+      box-shadow: var(--abby-shadow-1);
+    }
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--abby-lav-soft);
+      border-radius: var(--abby-r-pill);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--abby-indigo);
+      border-radius: var(--abby-r-pill);
+      transition: width .25s ease;
+    }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--abby-r-sm);
+      border: 1px solid var(--abby-line);
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .check-item:hover { background: var(--abby-bg-alt); }
+    .check-item.done {
+      background: var(--safe-bg);
+      border-color: rgba(47, 125, 91, 0.3);
+    }
+    .check-item.done .check-text strong {
+      text-decoration: line-through;
+      color: var(--abby-muted);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--abby-indigo);
+      flex: none;
+      cursor: pointer;
+    }
+    .check-text strong { display: block; font-size: 15px; }
+    .check-text span { font-size: 13.5px; color: var(--abby-muted); }
+
+    /* Footer */
+    .site-footer {
+      padding: 48px 0 64px;
+    }
+    .footer-meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--abby-muted);
+      text-align: center;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 22, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1180px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: var(--abby-r-md);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--abby-r-pill);
+      padding: 6px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .guide-card-body,
+      .macos-grid {
+        grid-template-columns: 1fr;
+      }
+      .principles-grid,
+      .shortcut-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav-inner { padding: 10px 16px; }
+      .wrap { padding: 0 16px; }
+      .hero { padding: 36px 0 28px; }
+      .section { padding: 40px 0; }
+      .guide-card-body, .checklist-panel { padding: 16px; }
+      .guide-card-header { padding: 14px 16px; }
+      .abby-tip { flex-direction: column; align-items: flex-start; padding-top: 16px; }
+      .abby-tip img { width: 56px; }
+    }
+
+    @media print {
+      .site-nav, .zoom-hint, .lightbox, .hero-actions, #resetCheckBtn { display: none !important; }
+      .guide-card, .checklist-panel { break-inside: avoid; box-shadow: none; }
+      .guide-card-body { grid-template-columns: 1.15fr 0.85fr; }
+    }
+  </style>
+</head>
+<body class="abby">
+
+  <!-- Sticky Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand-link" href="../">
+        <img src="assets/abby-mark.svg" alt="Abby 陪你簡單用 AI">
+        <span>Abby 陪你簡單用 AI</span>
+      </a>
+      <nav class="nav-pills" aria-label="章節導覽">
+        <a class="nav-pill" href="#principles">先做 5 個約定</a>
+        <a class="nav-pill" href="#antigravity">Antigravity</a>
+        <a class="nav-pill" href="#claude">Claude</a>
+        <a class="nav-pill" href="#chatgpt">ChatGPT</a>
+        <a class="nav-pill" href="#macos">macOS 權限</a>
+        <a class="nav-pill" href="#checklist">完成檢查表</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="abby-tag">研習實作講義</span>
+            <span class="abby-tag abby-tag-warm">實機截圖對照版</span>
+          </div>
+          <h1>AI Agent 桌面版<br><span class="hl">安裝後必調基礎設定</span></h1>
+          <p class="hero-lead">
+            同時安裝 <strong>Antigravity、Claude、ChatGPT</strong> 桌面版後，先花 5 分鐘把「安全防線」與「順暢快捷鍵」調好。這份指南附上最新實機畫面，紅框看安全、杏桃框調順手，照著點一輪就完成。
+          </p>
+          <div class="hero-actions">
+            <a href="#antigravity" class="abby-btn abby-btn-accent">開始逐一設定</a>
+            <a href="#checklist" class="abby-btn abby-btn-secondary">直接看 1 分鐘檢查表</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="截圖標註圖例">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            看懂這份講義的兩種標註框
+          </h3>
+          <div class="legend-item">
+            <span class="badge-sample badge-warn">1</span>
+            <div>
+              <strong>紅色標註框＝安全把關（優先檢查）</strong>
+              <span>牽涉模型訓練、完整檔案存取、遠端或自動操作權限。教學與日常使用建議收緊或關閉。</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="badge-sample badge-tip">2</span>
+            <div>
+              <strong>杏桃標註框＝順暢推薦（依習慣開啟）</strong>
+              <span>包含快速鍵分流、完成通知、常駐選單列與介面精簡，讓工作流更順手不打架。</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B3486" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+            <div>
+              <strong>點任一張截圖都能放大檢視</strong>
+              <span>投影或手機閱讀時，點擊截圖可全螢幕看清楚每個按鈕位置。</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 0: 5 Global Agreements + Copyable Templates -->
+  <section id="principles" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">00</span>把 AI 當成剛報到的新助教：先做這 5 個約定</h2>
+          <p class="section-desc">剛把桌面版裝好，先不用急著背複雜功能。把這 5 個「設好一次、之後每個新對話都自動照做」的基本約定定下來，就能安心又順手地開始用。</p>
+        </div>
+        <span class="abby-tag abby-tag-warm">三款桌面版通用</span>
+      </div>
+
+      <div class="global-summary-bar" aria-label="五個約定分類">
+        <span class="status-pill status-off">先講清楚界線 × 2（紅線、專屬書桌）</span>
+        <span class="status-pill status-on">用起來更順手 × 2（好習慣、快捷鍵與提醒）</span>
+        <span class="status-pill status-pick">荷包與額度不吃虧 × 1（大小事分工）</span>
+      </div>
+
+      <div class="global-five-grid">
+        <article class="global-card">
+          <div class="global-card-top">
+            <span class="global-num">1</span>
+            <span class="status-pill status-off">先講好紅線</span>
+          </div>
+          <h3>什麼事不能自己決定</h3>
+          <p>先把「用對話訓練模型」關掉，也不要長開「完整存取／Turbo」這種全機權限。刪檔、寄信、公開發布都要先問過你，才不怕誤傷學生資料或重要檔案。</p>
+          <div class="global-where">
+            <strong>對應位置：</strong>Antigravity <code>Permissions</code>／Claude <code>隱私權</code>／ChatGPT <code>一般＋資料控制</code>
+          </div>
+        </article>
+
+        <article class="global-card">
+          <div class="global-card-top">
+            <span class="global-num">2</span>
+            <span class="status-pill status-on">先教好習慣</span>
+          </div>
+          <h3>以後不用每次重講前提</h3>
+          <p>把「用台灣繁體中文、先講重點、討論想法時先別急著改檔案」寫進基礎設定，以後每開一個新對話它都記得，少打很多重複的話。</p>
+          <div class="global-where">
+            <strong>去哪裡貼：</strong>Antigravity 左側 <code>Customizations → Rules</code>／Claude <code>設定 → 您的 Claude → 指示</code>／ChatGPT <code>設定 → 個人化 → 自訂指示</code>（<a href="#paste-guide">看下方實機截圖與範本</a>）
+          </div>
+        </article>
+
+        <article class="global-card">
+          <div class="global-card-top">
+            <span class="global-num">3</span>
+            <span class="status-pill status-off">先給一張專屬書桌</span>
+          </div>
+          <h3>只讓它整理這一格資料夾</h3>
+          <p>在電腦裡固定建一個專門給 AI 用的資料夾（例如 <code>AI工作夾</code>），只授權這一格。不會亂動你桌面上其他檔案，找做好的成品也永遠去同一個地方拿。</p>
+          <div class="global-where">
+            <strong>對應位置：</strong>Antigravity <code>Projects</code>／Claude <code>專案／單一資料夾</code>／ChatGPT <code>專案外對話資料夾</code>
+          </div>
+        </article>
+
+        <article class="global-card span-3">
+          <div class="global-card-top">
+            <span class="global-num">4</span>
+            <span class="status-pill status-on">順手不打架</span>
+          </div>
+          <h3>叫得出、做完會提醒、電腦不變頓</h3>
+          <p>三款裝在同一台電腦時，把快速呼叫鍵錯開；<strong>「開機自動啟動」只留最常用那 1 款</strong>（其餘常駐上方選單列就好），並打開完成通知，交代完事情你可以先忙別的，做好它會叫你。</p>
+          <div class="global-where">
+            <strong>對應位置：</strong>Antigravity <code>Application＋Notifications</code>／Claude <code>桌面應用程式</code>／ChatGPT <code>鍵盤快捷鍵</code>
+          </div>
+        </article>
+
+        <article class="global-card span-3">
+          <div class="global-card-top">
+            <span class="global-num">5</span>
+            <span class="status-pill status-pick">省額度不亂扣款</span>
+          </div>
+          <h3>小事快做、大事細做，關掉自動扣點</h3>
+          <p>日常小整理用較快的模型、複雜備課再切高階模型，並檢查關閉「超額自動扣點（Credit overages）」開關，才不會還沒做完正事就把額度燒光或默默花掉額外點數。</p>
+          <div class="global-where">
+            <strong>對應位置：</strong>Antigravity <code>Settings → Models</code>／Claude <code>使用量＋Code</code>／ChatGPT <code>使用情況</code>
+          </div>
+        </article>
+      </div>
+
+      <!-- Copyable Basic Setup Text Templates (2 tabs: Teacher vs Admin) -->
+      <div class="template-box" id="copy-template">
+        <div class="template-head">
+          <div class="template-head-title">
+            <h3>可直接複製貼上的「基礎設定文字」</h3>
+            <p>不知道在規則框裡要寫什麼？選一個貼近你工作的版本，點一下複製貼進去就能直接用。</p>
+          </div>
+          <div class="template-tabs" role="tablist" aria-label="切換範本角色">
+            <button type="button" class="tpl-tab active" role="tab" aria-selected="true" data-tpl="teacher">教師備課版</button>
+            <button type="button" class="tpl-tab" role="tab" aria-selected="false" data-tpl="admin">行政整理檔案版</button>
+          </div>
+        </div>
+
+        <div class="template-body">
+          <div class="template-toolbar">
+            <span class="template-hint" id="tplHint">適合：幼教到大專老師、導師、補習班老師（備課、出題、改編學習單、課堂引導）</span>
+            <button type="button" id="copyTplBtn" class="abby-btn abby-btn-primary" style="padding: 9px 18px; font-size: 14px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span id="copyTplLabel">一鍵複製這段設定</span>
+            </button>
+          </div>
+
+          <pre class="template-pre" id="tplContent"></pre>
+
+          <div class="paste-section-title" id="paste-guide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            複製完要分別貼到哪裡？（點擊截圖可放大）
+          </div>
+          <div class="paste-where" aria-label="三款工具貼上位置與實機截圖">
+            <div class="paste-chip">
+              <div class="paste-chip-head">
+                <strong>Antigravity 貼在哪裡</strong>
+                <span class="abby-tag">Rules</span>
+              </div>
+              <div class="paste-thumb" data-lightbox data-caption="Antigravity：點左側 Customizations → 切到 Rules 分頁 → 新增 Global Rule 貼上文字">
+                <img src="images/16_paste_agy.png" alt="Antigravity 左側 Customizations 入口截圖">
+              </div>
+              <ol class="paste-steps">
+                <li>點主畫面左上側的 <strong>Customizations</strong>（圖中 ①）</li>
+                <li>切到 <strong>Rules</strong> 分頁，新增一份 <strong>Global Rule</strong></li>
+                <li>把剛剛複製的文字貼進去並儲存，所有專案都會自動套用</li>
+              </ol>
+            </div>
+
+            <div class="paste-chip">
+              <div class="paste-chip-head">
+                <strong>Claude 桌面版貼在哪裡</strong>
+                <span class="abby-tag">指示</span>
+              </div>
+              <div class="paste-thumb is-light" data-lightbox data-caption="Claude 桌面版：設定 → ① 您的 Claude → ② 貼進右側「指示」輸入框">
+                <img src="images/17_paste_claude.png" alt="Claude 設定 您的 Claude 指示輸入框截圖">
+              </div>
+              <ol class="paste-steps">
+                <li>上方選單點 <strong>Claude → 設定…</strong>（或按 <code>⌘,</code>）</li>
+                <li>點左側 <strong>您的 Claude</strong>（圖中 ①）</li>
+                <li>直接貼進右側 <strong>指示</strong> 輸入框（圖中 ②），系統會自動儲存</li>
+              </ol>
+            </div>
+
+            <div class="paste-chip">
+              <div class="paste-chip-head">
+                <strong>ChatGPT 桌面版貼在哪裡</strong>
+                <span class="abby-tag">自訂指示</span>
+              </div>
+              <div class="paste-thumb" data-lightbox data-caption="ChatGPT 桌面版：設定 → ① 個人化 → ② 點藍字「自訂指示」貼上文字">
+                <img src="images/18_paste_chatgpt.png" alt="ChatGPT 設定 個人化 自訂指示連結截圖">
+              </div>
+              <ol class="paste-steps">
+                <li>上方選單點 <strong>ChatGPT → 設定</strong>（或按 <code>⌘,</code>）</li>
+                <li>點左側 <strong>個人化</strong>（圖中 ①）</li>
+                <li>點右側「記憶摘要」裡的藍字 <strong>自訂指示</strong>（圖中 ②），貼進回應偏好框並儲存</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 1: Antigravity -->
+  <section id="antigravity" class="section alt-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">01</span>Antigravity 桌面版</h2>
+          <p class="section-desc">點左下角齒輪 <strong>Settings</strong>（或按 <code>⌘,</code>）進入設定。重點在於「介面先選簡潔版、權限別長開 Turbo、把完成通知打開」。</p>
+        </div>
+        <span class="abby-tag">共 5 個設定畫面</span>
+      </div>
+
+      <div class="guide-stack">
+
+        <!-- AGY 1 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>介面模式、核心權限與送出鍵</h3>
+              <span class="abby-tag abby-tag-warm">最重要</span>
+            </div>
+            <span class="path-crumb">Settings → General</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Antigravity：Settings → General（介面模式、執行權限與送出按鍵）">
+              <img src="images/01_agy_general.png" alt="Antigravity General 設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Interface Layout（介面配置）</strong>
+                    <span class="status-pill status-pick">老師推薦 Knowledge Work</span>
+                  </div>
+                  <p>非工程師或一般備課、寫作、整理檔案，選左邊 <strong>Knowledge Work</strong> 介面更清爽；需要看程式碼工具再切 Software Engineering。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Permissions → This computer</strong>
+                    <span class="status-pill status-off">勿長開 Turbo</span>
+                  </div>
+                  <p>日常與教學強烈建議選 <strong>Auto</strong> 或 <strong>Default</strong>（沙盒防護，安全動作自動跑、高風險動作會先問）。<strong>Turbo</strong> 會關閉沙盒直接執行指令，僅限進階自控環境。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">3</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Advanced → Tool permissions / Network rules</strong>
+                    <span class="status-pill status-pick">按需設白名單</span>
+                  </div>
+                  <p>點開 <strong>Advanced</strong> 後，可分別按 <strong>Open</strong> 精細設定「允許／禁止的檔案與終端機指令」及「允許讀取的網址」。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">4</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Send message（送出訊息按鍵）</strong>
+                    <span class="status-pill status-pick">怕誤送改 Cmd+Enter</span>
+                  </div>
+                  <p>習慣打中文時常按 Enter 選字卻不小心把話送出？把這裡改成 <strong>Cmd+Enter</strong>，以後按 Enter 只換行不誤送。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- AGY 2 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>防止休眠、選單列常駐與遠端控制</h3>
+            </div>
+            <span class="path-crumb">Settings → Application</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Antigravity：Settings → Application（喚醒、常駐與遠端控制）">
+              <img src="images/02_agy_application.png" alt="Antigravity Application 設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Prevent sleep（防止電腦休眠）</strong>
+                    <span class="status-pill status-pick">跑長任務再開</span>
+                  </div>
+                  <p>當你需要讓 Agent 在背景整理大批檔案或產出簡報時可打開，避免螢幕休眠把任務中斷。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Keep in menu bar（常駐上方選單列）</strong>
+                    <span class="status-pill status-on">建議開啟</span>
+                  </div>
+                  <p>開啟後即使關掉主視窗，程式仍在背景順跑、隨時能從右上角選單列一鍵叫回來。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">3</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Enable Remote Control（遠端控制）</strong>
+                    <span class="status-pill status-off">未用到請關閉</span>
+                  </div>
+                  <p>允許從其他裝置操作你電腦上的本機 Agent。沒有跨裝置遙控需求時，保持關閉最安全。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- AGY 3 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>任務完成通知與提示音</h3>
+            </div>
+            <span class="path-crumb">Settings → Notifications</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Antigravity：Settings → Notifications（完成通知與提示音）">
+              <img src="images/03_agy_notifications.png" alt="Antigravity Notifications 設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Enable notifications for agent</strong>
+                    <span class="status-pill status-on">建議開啟</span>
+                  </div>
+                  <p>交辦任務後你可以先切去改作業或看信，等 Agent 做完或需要你按同意時，系統會主動跳通知提醒你。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Enable sounds for agent（提示音）</strong>
+                    <span class="status-pill status-pick">上課／開會建議關</span>
+                  </div>
+                  <p>在教室投影或開會時容易突然出聲，建議保持關閉，只留上方視覺通知即可。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- AGY 4 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>內建瀏覽器與網頁代理安全規則</h3>
+            </div>
+            <span class="path-crumb">Settings → Browser</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Antigravity：Settings → Browser（瀏覽器開連結方式與安全規則）">
+              <img src="images/04_agy_browser.png" alt="Antigravity Browser 設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Open links in（連結預設開啟位置）</strong>
+                    <span class="status-pill status-pick">依習慣選擇</span>
+                  </div>
+                  <p>想直接在視窗裡預覽選 <strong>Built-in Browser</strong>；習慣用自己原本的 Chrome／Safari 開連結就選 <strong>External Browser</strong>。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Browser actuation rules（瀏覽器操作規則）</strong>
+                    <span class="status-pill status-off">安全重點</span>
+                  </div>
+                  <p>點右側 <strong>Edit</strong> 可管控瀏覽器子代理「允許／禁止」自動操作的網域，避免誤點進入敏感後台或校務系統。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- AGY 5 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>模型分工與額度防呆（避免超額扣點）</h3>
+              <span class="abby-tag abby-tag-warm">額度保護</span>
+            </div>
+            <span class="path-crumb">Settings → Models</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Antigravity：Settings → Models（超額扣點開關、模型分工與剩餘額度）">
+              <img src="images/15_agy_models.png" alt="Antigravity Models & Usage 設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Enable AI credit overages（超額自動用點數）</strong>
+                    <span class="status-pill status-off">一般建議關閉</span>
+                  </div>
+                  <p>關閉後，當方案額度用完時會先停下提醒，不會在沒注意的情況下自動扣掉你的額外 AI 點數。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Orchestrator / Executor Model（大小模型分工）</strong>
+                    <span class="status-pill status-pick">思考與執行分流</span>
+                  </div>
+                  <p>由高階模型負責規劃（Orchestrator）、較輕快的模型負責搜尋與執行（Executor），既能維持品質又大幅省下額度。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">3</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>Weekly / Five Hour Limit（剩餘額度）</strong>
+                    <span class="status-pill status-on">備課前可先看一眼</span>
+                  </div>
+                  <p>這裡可以即時看到 5 小時與每週剩餘額度與重置時間，大研習前先確認不怕上台用到一半卡額度。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Claude Desktop -->
+  <section id="claude" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">02</span>Claude 桌面版</h2>
+          <p class="section-desc">從上方選單列點 <strong>Claude → 設定…</strong>（或按 <code>⌘,</code>）。三個必看頁籤：<strong>桌面應用程式</strong>（快捷鍵）、<strong>隱私權</strong>（模型訓練）、<strong>功能</strong>（建檔與連網）。</p>
+        </div>
+        <span class="abby-tag">共 3 個設定畫面</span>
+      </div>
+
+      <div class="guide-stack">
+
+        <!-- Claude 1 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>快速存取捷徑、選單列與電腦喚醒</h3>
+            </div>
+            <span class="path-crumb">設定 → 桌面應用程式</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Claude 桌面版：設定 → 桌面應用程式（快捷鍵與常駐設定）">
+              <img src="images/05_claude_desktop.png" alt="Claude 桌面應用程式設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>啟動時執行</strong>
+                    <span class="status-pill status-pick">非主力可關閉</span>
+                  </div>
+                  <p>若同時裝了三款桌面版，非最常用的可維持關閉，減少開機負載。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>快速存取捷徑（Quick Entry）</strong>
+                    <span class="status-pill status-on">推薦「連按兩下 Option 鍵」</span>
+                  </div>
+                  <p>在任何畫面連按兩下 Option 就能直接問問題或截圖給 Claude，而且<strong>剛好跟 ChatGPT 的 Option+Space 完全不衝突</strong>。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">3</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>語音快速鍵／聽寫快速鍵</strong>
+                    <span class="status-pill status-pick">防誤按可設「無快速鍵」</span>
+                  </div>
+                  <p>習慣用語音說指令可保留聽寫鍵（預設 <code>Command+D</code>）；若打字容易誤觸，建議把語音快速鍵維持「無快速鍵」。</p>
+                </div>
+              </li>
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">4</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>選單列 &amp; 保持電腦喚醒</strong>
+                    <span class="status-pill status-on">選單列建議開啟</span>
+                  </div>
+                  <p>「選單列」打開方便隨時點擊叫出；「保持電腦喚醒」有在跑排程或長任務時再開啟即可。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Claude 2 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>關閉模型訓練與定期清理分享紀錄</h3>
+              <span class="abby-tag abby-tag-warm">必做安全檢查</span>
+            </div>
+            <span class="path-crumb">設定 → 隱私權</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Claude 桌面版：設定 → 隱私權（模型訓練開關與資料管理）">
+              <img src="images/06_claude_privacy.png" alt="Claude 隱私權設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>協助改善我們的 AI 模型</strong>
+                    <span class="status-pill status-off">強烈建議關閉</span>
+                  </div>
+                  <p>只要會上傳教案、考卷、學生作業或工作草稿，請把這個開關切到<strong>關閉（灰色）</strong>，不讓對話與檔案成為訓練素材。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>已分享的對話／成品／已上傳的檔案</strong>
+                    <span class="status-pill status-pick">定期點「管理」檢視</span>
+                  </div>
+                  <p>研習示範或分享教材後，偶爾點進 <strong>管理</strong> 撤銷不再需要公開的連結與舊檔，降低外流風險。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Claude 3 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>檔案建立功能與連網範圍管控</h3>
+            </div>
+            <span class="path-crumb">設定 → 功能</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="Claude 桌面版：設定 → 功能（建立與編輯檔案、允許的網站）">
+              <img src="images/07_claude_capabilities.png" alt="Claude 功能設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>建立與編輯檔案</strong>
+                    <span class="status-pill status-on">要產 Word／PPT／Skill 需開啟</span>
+                  </div>
+                  <p>讓 Claude 直接幫你做可下載的學習單（Word）、簡報、試算表與 PDF，以及啟用 Skills 功能，都要開啟這一項。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>建立檔案時使用網際網路 &amp; 允許的網站</strong>
+                    <span class="status-pill status-off">留意連網風險</span>
+                  </div>
+                  <p>介面本身已提醒「連上網路有安全風險」。建議點 <strong>管理</strong> 維持「僅限標準下載網站」，不要任意放寬所有未知網址；使用本機 Cowork／Code 時也只授權單一任務資料夾。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: ChatGPT Desktop -->
+  <section id="chatgpt" class="section alt-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">03</span>ChatGPT 桌面版</h2>
+          <p class="section-desc">從上方選單列點 <strong>ChatGPT → 設定</strong>（或按 <code>⌘,</code>）。新版已整合 Agent 執行權限與 Computer use，安裝後務必先檢查「完整存取權限」與「資料控制」。</p>
+        </div>
+        <span class="abby-tag">共 5 個設定畫面</span>
+      </div>
+
+      <div class="guide-stack">
+
+        <!-- ChatGPT 1 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>一般 → 檔案與命令執行權限</h3>
+              <span class="abby-tag abby-tag-warm">最關鍵安全開關</span>
+            </div>
+            <span class="path-crumb">設定 → 一般</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="ChatGPT 桌面版：設定 → 一般（預設權限 vs. 完整存取權限）">
+              <img src="images/08_chatgpt_general.png" alt="ChatGPT 一般權限設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>預設權限</strong>
+                    <span class="status-pill status-on">推薦維持此模式</span>
+                  </div>
+                  <p>ChatGPT 只能讀取及編輯自己工作區內的檔案，碰到工作區以外或需要額外存取時，會先跳出視窗問你同意。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>完整存取權限</strong>
+                    <span class="status-pill status-off">一般使用務必關閉</span>
+                  </div>
+                  <p>開啟後可編輯你電腦上<strong>任何檔案</strong>，並在未經同意下執行可連網命令，風險極高。除非非常清楚自己正在做的自動化任務，否則請務必關閉。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ChatGPT 2 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>資料控制 → 關閉模型訓練與網路存取</h3>
+              <span class="abby-tag abby-tag-warm">必做安全檢查</span>
+            </div>
+            <span class="path-crumb">設定 → 資料控制</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="ChatGPT 桌面版：設定 → 資料控制（模型訓練與網路存取）">
+              <img src="images/09_chatgpt_data.png" alt="ChatGPT 資料控制設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>協助改善所有人的模型體驗</strong>
+                    <span class="status-pill status-off">強烈建議關閉</span>
+                  </div>
+                  <p>控制你的對話是否用於模型訓練。處理校內文件、教材或任何個人資料前，請先關掉這一顆。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>工作網路存取</strong>
+                    <span class="status-pill status-pick">按任務需要開關</span>
+                  </div>
+                  <p>控制「ChatGPT 工作」執行任務時能不能連上外部網路；純整理本機資料時可關閉，更安心。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">3</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>應用程式對聯絡資訊的存取權限</strong>
+                    <span class="status-pill status-pick">定期檢視</span>
+                  </div>
+                  <p>點進去可查看哪些外部應用程式能接收你的資料，不需要的整合權限可隨時撤除。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ChatGPT 3 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>Computer use → 檢視可被自動操作的 App</h3>
+            </div>
+            <span class="path-crumb">設定 → Computer use</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="ChatGPT 桌面版：設定 → Computer use（一律允許的應用清單）">
+              <img src="images/10_chatgpt_computer_use.png" alt="ChatGPT Computer use 設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>一律允許的應用清單</strong>
+                    <span class="status-pill status-off">最小化清單</span>
+                  </div>
+                  <p>列在這裡的 App，代表 ChatGPT <strong>無須再次詢問</strong>就能直接操作（例如點按鈕、讀內容）。不要把信箱、網銀或含學生個資的軟體放進這裡。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>右側紅色垃圾桶按鈕</strong>
+                    <span class="status-pill status-pick">用完就撤銷</span>
+                  </div>
+                  <p>如果之前不小心按了「一律允許」，點右邊紅色垃圾桶就能立刻移除自動授權，下次要用會重新詢問你。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ChatGPT 4 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>個人化 → 記憶功能與定期清理</h3>
+            </div>
+            <span class="path-crumb">設定 → 個人化</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="ChatGPT 桌面版：設定 → 個人化（啟用記憶與記憶摘要管理）">
+              <img src="images/11_chatgpt_personalization.png" alt="ChatGPT 個人化記憶設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>啟用記憶</strong>
+                    <span class="status-pill status-on">日常可開啟</span>
+                  </div>
+                  <p>開啟後 ChatGPT 會記住你的教學年段、常用格式與語氣偏好，不用每次重複交代，順暢度高很多。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>記憶摘要 → 管理</strong>
+                    <span class="status-pill status-pick">偶爾進來大掃除</span>
+                  </div>
+                  <p>定期點右側 <strong>管理</strong> 檢視它記了什麼，把過期的專案細節或不小心被記住的敏感資訊刪乾淨。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ChatGPT 5 -->
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>鍵盤快捷鍵 → 善用「暫存對話」防留痕</h3>
+            </div>
+            <span class="path-crumb">設定 → 鍵盤快捷鍵</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="ChatGPT 桌面版：設定 → 鍵盤快捷鍵（數字切換與暫存對話）">
+              <img src="images/14_chatgpt_shortcuts.png" alt="ChatGPT 鍵盤快捷鍵設定畫面與標註">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-tip">
+                <span class="badge-sample badge-tip">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>數字快捷鍵（⌘1–9）</strong>
+                    <span class="status-pill status-on">快速切分頁</span>
+                  </div>
+                  <p>同時處理多份備課資料時，用 <code>⌘1–9</code> 切換分頁，比用滑鼠找快很多；點鉛筆圖示也能自訂自己的習慣鍵。</p>
+                </div>
+              </li>
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">2</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>新增暫存對話（⇧⌘N）</strong>
+                    <span class="status-pill status-pick">處理敏感內容必背</span>
+                  </div>
+                  <p>只要按 <code>⇧⌘N</code> 開出來的對話「不會出現在歷史紀錄、也不會寫進長期記憶」，臨時整理敏感草稿或上台示範時超級好用。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: macOS System Privacy -->
+  <section id="macos" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">04</span>macOS 系統層權限（按需才開）</h2>
+          <p class="section-desc">路徑：左上角蘋果圖示 → <strong>系統設定 → 隱私權與安全性</strong>。這兩項權限等級很高，原則是「<strong>用到該功能才開，用不到就關掉</strong>」。</p>
+        </div>
+        <span class="abby-tag">最小權限原則</span>
+      </div>
+
+      <div class="macos-grid">
+        <!-- macOS 1 -->
+        <article class="guide-card macos-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>輔助使用（控制電腦與全域快捷鍵）</h3>
+            </div>
+            <span class="path-crumb">隱私權與安全性 → 輔助使用</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="macOS 系統設定：隱私權與安全性 → 輔助使用">
+              <img src="images/12_macos_accessibility.png" alt="macOS 輔助使用權限設定畫面">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>允許下列應用程式控制你的電腦</strong>
+                    <span class="status-pill status-pick">有用到跨視窗操作才開</span>
+                  </div>
+                  <p>開啟後該 App 就能使用全域快捷鍵或幫你操作其他視窗。如果只當純聊天介面使用、不需要跨視窗控制，可以把對應開關關掉。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- macOS 2 -->
+        <article class="guide-card macos-card">
+          <div class="guide-card-header">
+            <div class="guide-title-group">
+              <h3>螢幕與系統錄音（看畫面與截圖）</h3>
+            </div>
+            <span class="path-crumb">隱私權與安全性 → 螢幕與系統錄音</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="shot-frame" data-lightbox data-caption="macOS 系統設定：隱私權與安全性 → 螢幕與系統錄音">
+              <img src="images/13_macos_screencapture.png" alt="macOS 螢幕與系統錄音權限設定畫面">
+              <span class="zoom-hint">點擊放大</span>
+            </div>
+            <ul class="callouts">
+              <li class="callout-row is-warn">
+                <span class="badge-sample badge-warn">1</span>
+                <div>
+                  <div class="callout-head">
+                    <strong>允許擷取螢幕內容與音訊</strong>
+                    <span class="status-pill status-pick">要讓 AI 看你畫面才開</span>
+                  </div>
+                  <p>只有當你需要「一鍵截圖問 AI」或讓 AI 讀取目前畫面時才開啟；其餘未使用的 AI 工具維持關閉，保護螢幕隱私。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Abby Tip (IP Character) -->
+      <div class="abby-tip" style="margin-top: 28px;">
+        <img src="assets/ip.webp" alt="Abby 小提醒">
+        <div>
+          <b>Abby 小提醒：權限是「慢慢放寬」，不是「一次全開」</b>
+          <p style="margin: 4px 0 0;">剛裝好桌面版時，遇到跳出「允許存取某某資料夾嗎？」不用緊張，那正是保護你的安全門。先從單一練習資料夾開始用，等熟悉每個工具的脾氣，再決定要不要幫常用的安全動作放寬限制，就會又穩又順！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Interactive Checklist -->
+  <section id="checklist" class="section alt-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">05</span>安裝完 1 分鐘設定檢查表</h2>
+          <p class="section-desc">每完成一項就點一下打勾（進度會自動記在你的瀏覽器裡，課後回頭對照也不會不見）。</p>
+        </div>
+      </div>
+
+      <div class="checklist-panel">
+        <div class="progress-bar-wrap">
+          <div>
+            <strong style="font-size: 16px;">目前完成進度：<span id="progressText" class="num hl">0 / 10</span></strong>
+          </div>
+          <button type="button" id="resetCheckBtn" class="abby-btn abby-btn-secondary" style="padding: 7px 14px; font-size: 13px;">清除勾選</button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <ul class="check-list" id="checkList">
+          <li class="check-item" data-id="c1">
+            <input type="checkbox" id="chk-c1">
+            <label for="chk-c1" class="check-text">
+              <strong>Claude 隱私權：已關閉「協助改善我們的 AI 模型」</strong>
+              <span>路徑：設定 → 隱私權（避免教學檔案被拿去訓練）</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c2">
+            <input type="checkbox" id="chk-c2">
+            <label for="chk-c2" class="check-text">
+              <strong>ChatGPT 資料控制：已關閉「協助改善所有人的模型體驗」</strong>
+              <span>路徑：設定 → 資料控制</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c3">
+            <input type="checkbox" id="chk-c3">
+            <label for="chk-c3" class="check-text">
+              <strong>Antigravity 權限：已確認非長開 Turbo（選 Auto 或 Default）</strong>
+              <span>路徑：Settings → General → Permissions → This computer</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c4">
+            <input type="checkbox" id="chk-c4">
+            <label for="chk-c4" class="check-text">
+              <strong>ChatGPT 權限：已關閉「完整存取權限」，保留「預設權限」</strong>
+              <span>路徑：設定 → 一般 → 權限</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c5">
+            <input type="checkbox" id="chk-c5">
+            <label for="chk-c5" class="check-text">
+              <strong>ChatGPT Computer use：已檢查「一律允許的應用」，移除不必要的自動授權</strong>
+              <span>路徑：設定 → Computer use</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c6">
+            <input type="checkbox" id="chk-c6">
+            <label for="chk-c6" class="check-text">
+              <strong>全域快捷鍵已分流：Claude（連按兩下 Option）與 ChatGPT（Option+Space）不互撞</strong>
+              <span>路徑：Claude 桌面應用程式設定 / ChatGPT 鍵盤快捷鍵</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c7">
+            <input type="checkbox" id="chk-c7">
+            <label for="chk-c7" class="check-text">
+              <strong>Antigravity 通知與常駐：已開完成通知與選單列，並關閉不需要的遠端控制</strong>
+              <span>路徑：Settings → Notifications &amp; Application</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c8">
+            <input type="checkbox" id="chk-c8">
+            <label for="chk-c8" class="check-text">
+              <strong>macOS 系統權限：輔助使用與螢幕錄音只勾選真正有需要的 AI App</strong>
+              <span>路徑：系統設定 → 隱私權與安全性</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c9">
+            <input type="checkbox" id="chk-c9">
+            <label for="chk-c9" class="check-text">
+              <strong>新助教好習慣與專屬書桌：已貼上基礎設定文字，並建好單一 AI 專用資料夾</strong>
+              <span>不用每次重講前提，也不把整台電腦的檔案一次交出去</span>
+            </label>
+          </li>
+          <li class="check-item" data-id="c10">
+            <input type="checkbox" id="chk-c10">
+            <label for="chk-c10" class="check-text">
+              <strong>額度保護與開機分流：已關閉超額自動扣點，開機自動啟動只勾最主力 1 款</strong>
+              <span>路徑：Antigravity Models（關 Credit overages）＋ 各軟體開機設定</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Signature Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="abby-signature">
+        <div class="lk">
+          <img src="assets/abby-mark.svg" alt="">
+          <div>
+            <div class="n1">Abby 陪你簡單用 AI</div>
+            <div class="n2">教師數位增能研習｜公部門 AI 培訓｜補習班數位教學陪跑</div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="tagline">一堂課，帶走明天就能用的 AI</div>
+          <a class="abby-fb" href="https://www.facebook.com/abby.ai.simple" target="_blank" rel="noopener" aria-label="前往 Abby 陪你簡單用 AI 的 Facebook 粉專">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.92 3.77-3.92 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.45-4.94 8.45-9.94Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <p class="footer-meta">研習教材版（macOS 桌面版實機介面，版本更新時按鈕名稱可能微調）｜@abby.ai.simple</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視截圖">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button type="button" class="lightbox-close" id="lightboxClose">關閉（Esc）</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    // 0. Copyable Basic Setup Templates (Teacher vs Admin)
+    const TEMPLATES = {
+      teacher: {
+        hint: '適合：幼教到大專老師、導師、補習班老師（備課、出題、改編學習單、課堂引導）',
+        text: `請當我的教學與備課好夥伴，之後所有對話都請遵守以下習慣：
+
+1. 語言與講法：一律使用台灣繁體中文與台灣慣用語。先講重點，再用白話條列說明，少用難懂的英文或工程術語。
+2. 討論與動手分開：當我還在問想法、要建議或看大綱時，請只回文字，不要直接修改或建立檔案；等我說「開始做」再動手。
+3. 安全與學生個資紅線：任何刪除檔案、寄送訊息、公開發布或變更權限前，一定要先停下來問我。請主動提醒我避開學生姓名、座號等真實個資。
+4. 保護原始教材：幫我改寫教案或學習單時，不要直接覆蓋原本的檔案，請另存新版，並用白話告訴我新檔案存在哪裡。
+5. 不猜不編造：查不到的課綱細節、法規、數字或資料，請直接標註「待確認」，不要自行編造。
+
+【貼上後可自行改成你的情境】我主要帶的對象／科目是：［例如：國小中年級數學］，舉例時請優先用這個階段的課堂情境。`
+      },
+      admin: {
+        hint: '適合：學校行政人員、公部門承辦、常需要批次整理資料夾與會議紀錄的工作者',
+        text: `請當我的行政與文書整理好夥伴，之後所有對話都請遵守以下習慣：
+
+1. 語言與格式：一律使用台灣繁體中文與台灣常用公文／行政用語。先給結論與待辦清單，再用清楚條列說明，方便我直接核對。
+2. 先給清單再動手：要大量改檔名、搬移資料夾或修改文件前，請先列出「預計改動清單」給我確認，我點頭說「照這樣執行」再開始做。
+3. 絕不擅自刪除或外傳：不可直接永久刪除任何檔案（需要清理請移到垃圾桶或先留備份）；寄信、對外發布或變更雲端權限前，一定要先給我看完整內容並取得同意。
+4. 保留原始檔與回報位置：原始表單與來文請維持原狀，整理好的版本請另存新檔並依「日期_主題」命名，完成後用白話告訴我檔案放在哪個資料夾。
+5. 數據日期零編造：所有日期、金額、文號、人數與法規條文一律以我提供的資料為準，缺漏或衝突處請直接列出讓我確認，不要自行推補。
+
+【貼上後可自行改成你的業務】我平常最常處理的業務類型是：［例如：研習行政與經費核銷／會議紀錄彙整］。`
+      }
+    };
+
+    const tplTabs = Array.from(document.querySelectorAll('.tpl-tab'));
+    const tplHint = document.getElementById('tplHint');
+    const tplContent = document.getElementById('tplContent');
+    const copyTplBtn = document.getElementById('copyTplBtn');
+    const copyTplLabel = document.getElementById('copyTplLabel');
+    let currentTplKey = 'teacher';
+
+    function renderTemplate(key) {
+      currentTplKey = key;
+      const data = TEMPLATES[key];
+      tplHint.textContent = data.hint;
+      tplContent.textContent = data.text;
+      tplTabs.forEach(btn => {
+        const active = btn.dataset.tpl === key;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      copyTplBtn.classList.remove('copy-btn-done');
+      copyTplLabel.textContent = '一鍵複製這段設定';
+    }
+
+    tplTabs.forEach(btn => {
+      btn.addEventListener('click', () => renderTemplate(btn.dataset.tpl));
+    });
+    renderTemplate('teacher');
+
+    copyTplBtn.addEventListener('click', async () => {
+      const text = TEMPLATES[currentTplKey].text;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch {}
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch {}
+        document.body.removeChild(ta);
+      }
+      if (ok) {
+        copyTplBtn.classList.add('copy-btn-done');
+        copyTplLabel.textContent = '已複製！直接去貼上吧';
+        setTimeout(() => {
+          copyTplBtn.classList.remove('copy-btn-done');
+          copyTplLabel.textContent = '一鍵複製這段設定';
+        }, 2600);
+      }
+    });
+
+    // 1. Lightbox for clicking any screenshot
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCap = document.getElementById('lightboxCaption');
+    const lbClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('[data-lightbox]').forEach(frame => {
+      frame.addEventListener('click', () => {
+        const img = frame.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = frame.dataset.caption || img.alt;
+        lb.classList.add('open');
+      });
+    });
+
+    function closeLightbox() { lb.classList.remove('open'); }
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // 2. Interactive Checklist with localStorage persistence
+    const STORAGE_KEY = 'abby_ai_agent_setup_checklist_v1';
+    const items = Array.from(document.querySelectorAll('.check-item'));
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+    const resetBtn = document.getElementById('resetCheckBtn');
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+    function updateProgress() {
+      const done = items.filter(li => li.querySelector('input').checked).length;
+      const total = items.length;
+      progressText.textContent = `${done} / ${total}`;
+      progressFill.style.width = `${Math.round((done / total) * 100)}%`;
+      items.forEach(li => {
+        li.classList.toggle('done', li.querySelector('input').checked);
+      });
+    }
+
+    const saved = loadState();
+    items.forEach(li => {
+      const id = li.dataset.id;
+      const cb = li.querySelector('input');
+      cb.checked = Boolean(saved[id]);
+      cb.addEventListener('change', () => {
+        const s = loadState();
+        s[id] = cb.checked;
+        saveState(s);
+        updateProgress();
+      });
+      li.addEventListener('click', e => {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+    updateProgress();
+
+    resetBtn.addEventListener('click', () => {
+      items.forEach(li => { li.querySelector('input').checked = false; });
+      saveState({});
+      updateProgress();
+    });
+
+    // 3. Active nav pill highlight on scroll
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    const sections = navPills
+      .map(a => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          navPills.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(sec => io.observe(sec));
+  </script>
+</body>
+</html>
