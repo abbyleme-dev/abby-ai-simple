@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 輔助專題研究與資料查證｜提示詞實作包｜Abby 陪你簡單用 AI</title>
+<meta name="description" content="從定題、找資料、整理、查證到撰寫，五個階段的現成提示詞，一鍵複製；附查證三問與台灣常用權威來源。">
+<link rel="canonical" href="https://abbyaisimple.com/ai-skills/research-prompts/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/abby-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* VOICE: 溫暖的學姊帶老師實作，清楚、好跟、不炫技
+   IDEA: 研習講義＋提示詞卡盒，五個階段像五個分隔頁
+   PICTURE: 頂部的「切換版本＋輸入題目」控制台就是主角
+   COLOUR and TYPE: 白底、靛紫主色、淡薰衣草卡片、杏桃只用在階段編號；思源黑體＋Lexend
+   LAYOUT: 單欄講義，階段導覽列固定在上方，提示詞卡一張一張往下 */
+:root{--in:#3B3486;--inh:#2E2870;--ink:#1C1F33;--mu:#5B5E73;--ln:#E3E3EC;--bg:#fff;--alt:#FAFAFC;--lav:#B9B3E3;--ls:#E6E3F7;--ap:#F4B48C;--apb:#E39A6E;--aps:#FDE9DC;--api:#A4552A;--onp:#fff;--code:#F6F5FC;color-scheme:light}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;text-wrap:balance}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(5vw,16px)}
+.num{font-family:Lexend,"Noto Sans TC",sans-serif}
+:focus-visible{outline:2px solid var(--in);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:20px max(5vw,16px) 0}
+.top .wrap,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--in);font-size:15px;text-decoration:none}
+.back{font-size:14px;font-weight:700;color:var(--in);text-decoration:none;border:1.5px solid var(--in);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center}
+.back:hover{background:var(--ls)}
+.hero{padding:28px 0 36px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:900;line-height:1.25}
+.hero p.lead{color:var(--mu);margin:14px 0 0;max-width:62ch}
+.panel{margin-top:28px;background:var(--ls);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.panel h2{font-size:18px;font-weight:700;color:var(--in);margin-bottom:12px}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:transparent;color:var(--mu);cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--in);color:var(--onp)}
+.field{margin-top:18px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.field input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);min-height:48px}
+.field input:focus{border-color:var(--in);outline:none}
+.hint{font-size:14px;color:var(--mu);margin:8px 0 0}
+.ex{margin-top:18px;background:var(--bg);border-radius:12px;padding:14px 18px;font-size:15px}
+.ex b{color:var(--in)}
+[hidden]{display:none!important}
+</style>
+<header class="wrap top">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Abby 陪你簡單用 AI"><circle cx="26.5" cy="10.5" r="6.2" fill="#3B3486"/><path d="M27.5 24L15 55" stroke="#3B3486" stroke-width="9" stroke-linecap="round"/><circle cx="40.8" cy="16.5" r="4.6" fill="#B9B3E3"/><path d="M39.9 27.8L49.5 55" stroke="#B9B3E3" stroke-width="7.4" stroke-linecap="round"/><path d="M20.4 41.5H44.7" stroke="#F4B48C" stroke-width="5" stroke-linecap="round"/></svg>
+    Abby 陪你簡單用 AI
+  </a>
+  <a class="back" href="/ai-skills/">← 回研習介紹</a>
+</header>
+<section class="wrap hero">
+  <h1>AI 輔助專題研究與資料查證<br>提示詞實作包</h1>
+  <p class="lead">從定題、找資料、整理、查證到撰寫，五個階段都有現成提示詞。按「複製」貼到你常用的 AI 工具，就能跟著一起做。AI 當你的研究助理，判斷和結論留給你自己。</p>
+
+  <div class="panel" role="region" aria-label="選擇提示詞版本">
+    <h2>先選一個版本</h2>
+    <div class="seg" role="group" aria-label="提示詞版本">
+      <button type="button" id="mGen" aria-pressed="true">通用版</button>
+      <button type="button" id="mEx" aria-pressed="false">範例題目版</button>
+    </div>
+    <div class="field" id="genBox">
+      <label for="topic">輸入你的研究題目（選填）</label>
+      <input id="topic" type="text" placeholder="例：學生使用手機與睡眠品質的關係" autocomplete="off">
+      <p class="hint">填了之後，提示詞裡的【題目】會自動換成你的題目。其他【　】請複製後自己改。</p>
+    </div>
+    <div class="ex" id="exBox" hidden>
+      範例題目：<b>生成式 AI 對國中生寫作的影響</b><br>
+      提示詞已經套好題目，可以直接複製使用。只剩少數【　】需要依你的情況填寫。
+    </div>
+  </div>
+</section>
+
+<style>
+.snav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+.snav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.snav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:var(--in);background:var(--ls);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.snav a .num{font-weight:700}
+@media (max-width:900px){.snav{position:static}}
+</style>
+<nav class="snav" aria-label="階段導覽"><div class="wrap" id="nav"></div></nav>
+
+<style>
+.stage{padding:44px 0 8px}
+.shead{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
+.badge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ap);color:#1C1F33;display:grid;place-items:center;font-family:Lexend,sans-serif;font-weight:700;font-size:18px}
+.shead h2{font-size:clamp(22px,3.4vw,28px);font-weight:900;line-height:1.35}
+.shead p{margin:4px 0 0;color:var(--mu);font-size:15px}
+.card{border:1px solid var(--ln);border-radius:12px;background:var(--bg);margin-top:18px;box-shadow:0 1px 2px rgba(28,31,51,.06),0 2px 8px rgba(28,31,51,.05);overflow:hidden}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--ln)}
+.chead h3{font-size:17px;font-weight:700}
+.chead h3 .num{color:var(--in);margin-right:6px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--ls);color:var(--in);margin-top:4px}
+.copy{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--in);background:transparent;color:var(--in);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+.copy:hover{background:var(--ls)}
+.copy.done{background:var(--in);color:var(--onp)}
+.copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+pre{margin:0;padding:16px 18px;background:var(--code);font:15px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+pre mark{background:var(--aps);color:var(--api);font-weight:700;border-radius:3px;padding:0 2px}
+.note{font-size:14px;color:var(--mu);padding:10px 18px;border-top:1px dashed var(--ln)}
+</style>
+<main class="wrap" id="stages"></main>
+
+<style>
+.box{padding:56px 0 8px}
+.box h2{font-size:clamp(22px,3.4vw,28px);font-weight:900}
+.box > p{color:var(--mu);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.g{background:var(--alt);border:1px solid var(--ln);border-radius:12px;padding:18px 20px}
+.g h3{font-size:17px;color:var(--in);margin-bottom:8px}
+.g ol,.g ul{margin:0;padding-left:1.3em}
+.g li{margin:4px 0}
+.g a{color:var(--in);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.three{background:var(--ls);border-radius:16px;padding:20px 24px;margin-top:16px}
+.three h3{font-size:18px;color:var(--in);margin-bottom:6px}
+.three ol{margin:0;padding-left:1.3em;font-size:17px}
+.three li{margin:6px 0}
+.tip{display:flex;gap:16px;align-items:flex-end;background:var(--ls);border-radius:16px;padding:16px 22px 0;margin-top:16px}
+.tip img{width:72px;height:auto;flex:none;display:block}
+.tip > div{padding-bottom:16px}
+.tip b{display:block;color:var(--in)}
+</style>
+<section class="wrap box" id="toolbox">
+  <h2>查證工具箱</h2>
+  <p>每一則 AI 給的資訊，都先過一次這三問。</p>
+  <div class="three">
+    <h3>查證三問</h3>
+    <ol>
+      <li><b>出處在哪？</b>點得進去嗎？是原始出處嗎？</li>
+      <li><b>是什麼時候的？</b>現在還成立嗎？</li>
+      <li><b>有人說不一樣嗎？</b>有沒有反方證據？</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="g">
+      <h3>AI 最常出錯的四種情況</h3>
+      <ul>
+        <li><b>捏造文獻：</b>作者、期刊看起來都很真，實際查不到</li>
+        <li><b>數字錯誤或過時：</b>年份、單位錯，或用舊資料</li>
+        <li><b>張冠李戴：</b>把 A 研究的結論套到 B 研究上</li>
+        <li><b>資料混雜：</b>把其他國家的政策、用語、數據混進台灣脈絡</li>
+      </ul>
+    </div>
+    <div class="g">
+      <h3>查證五招</h3>
+      <ol>
+        <li>回到原始出處，確認原文真的這樣說</li>
+        <li>橫向閱讀：另開分頁查「這個來源是誰」</li>
+        <li>交叉比對：換一個 AI 問同樣的問題</li>
+        <li>數字、人名、日期、引文一定要查</li>
+        <li>請 AI 自己標出沒有來源的內容</li>
+      </ol>
+    </div>
+    <div class="g">
+      <h3>台灣常用的權威來源</h3>
+      <ul>
+        <li>教育統計：<a href="https://depart.moe.edu.tw/ED4500/" target="_blank" rel="noopener">教育部統計處</a></li>
+        <li>開放數據：<a href="https://data.gov.tw/" target="_blank" rel="noopener">政府資料開放平臺</a></li>
+        <li>法規：<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a></li>
+        <li>學位論文：<a href="https://ndltd.ncl.edu.tw/" target="_blank" rel="noopener">臺灣博碩士論文知識加值系統</a></li>
+        <li>期刊：<a href="https://www.airitilibrary.com/" target="_blank" rel="noopener">華藝線上圖書館</a></li>
+        <li>事實查核：<a href="https://tfc-taiwan.org.tw/" target="_blank" rel="noopener">台灣事實查核中心</a>、<a href="https://www.mygopen.com/" target="_blank" rel="noopener">MyGoPen</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip">
+    <img src="data:image/webp;base64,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" alt="">
+    <div><b>Abby 小提醒</b>很多提示詞裡都有「找不到就說找不到」「不要推測」，這是降低 AI 編造內容最有效的一句話，複製時記得保留。</div>
+  </div>
+</section>
+
+<style>
+.foot{padding:56px 0 48px}
+.sig{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--alt);border:1px solid var(--ln);border-radius:16px;padding:24px}
+.sig .lk{display:flex;align-items:center;gap:12px}
+.sig .lk svg{width:48px;height:48px;flex:none}
+.sig .n1{font-weight:900;font-size:18px;line-height:1.25}
+.sig .n2{font-size:14px;color:var(--mu)}
+.sig .side{display:flex;align-items:center;gap:6px}
+.sig .tl{font-weight:700;color:var(--in);font-size:15px}
+.fb{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--in)}
+.fb:hover{background:var(--ls)}
+.fb svg{width:24px;height:24px;fill:currentColor}
+@media (max-width:640px){.sig{flex-direction:column;align-items:flex-start}}
+</style>
+<footer class="wrap foot">
+  <div class="sig">
+    <div class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26.5" cy="10.5" r="6.2" fill="#3B3486"/><path d="M27.5 24L15 55" stroke="#3B3486" stroke-width="9" stroke-linecap="round"/><circle cx="40.8" cy="16.5" r="4.6" fill="#B9B3E3"/><path d="M39.9 27.8L49.5 55" stroke="#B9B3E3" stroke-width="7.4" stroke-linecap="round"/><path d="M20.4 41.5H44.7" stroke="#F4B48C" stroke-width="5" stroke-linecap="round"/></svg><div><div class="n1">Abby 陪你簡單用 AI</div><div class="n2">教師數位增能研習｜公部門 AI 培訓｜補習班數位教學陪跑</div></div></div>
+    <div class="side"><div class="tl">一堂課，帶走明天就能用的 AI</div>
+      <a class="fb" href="https://www.facebook.com/abby.ai.simple" target="_blank" rel="noopener" aria-label="前往 Abby 陪你簡單用 AI 的 Facebook 粉專"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.92 3.77-3.92 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.45-4.94 8.45-9.94Z"/></svg></a></div>
+  </div>
+</footer>
+
+<script>
+{
+const T='生成式 AI 對國中生寫作的影響';
+const S=[
+{n:1,id:'s1',t:'定題與拆問題',d:'讓 AI 幫你把大題目拆小，找出可以查證的子問題。',p:[
+{t:'拆解子問題',tool:'任何對話型 AI',
+g:`我想研究【題目】，研究對象是【例：台灣國中生】，用途是【例：研習報告／學生專題】。
+請幫我：
+1. 拆成 5–8 個可以查證的子問題
+2. 標出每個子問題需要哪種資料（統計數據／學術文獻／政策文件／訪談觀察）
+3. 指出這個題目最常見的誤解或爭議點`,
+e:`我想研究「${T}」，研究對象是台灣國中生（7–9 年級），
+用途是【研習報告／學生專題／研究計畫】。
+請幫我：
+1. 拆成 5–8 個可以查證的子問題，請涵蓋寫作能力、寫作歷程、學習動機、
+   學術誠信、教師教學這幾個面向
+2. 標出每個子問題需要哪種資料（統計數據／學術文獻／政策文件／訪談或課堂觀察）
+3. 指出這個題目最常見的誤解或爭議點`},
+{t:'收斂題目範圍',tool:'任何對話型 AI',
+g:`以下是我的研究題目：【題目】。
+請評估這個題目是否太大或太模糊，並提供 3 個更聚焦的版本，
+每個版本說明：研究範圍、可取得的資料、可能的困難。`,
+e:`我的題目是「${T}」，我覺得範圍可能太大。
+請提供 3 個更聚焦的版本，可以從以下方向縮小：
+- 寫作類型：國語文作文、會考寫作測驗、英文寫作
+- 影響面向：寫作品質、寫作歷程（構思、修改）、寫作動機、抄襲與誠信
+- 使用情境：學生自行使用、教師引導使用
+每個版本請說明：研究範圍、可取得的資料、可能的困難。`,
+en:'「寫作」指國語文作文還是英文寫作，查到的文獻會很不一樣，建議在這一步就先決定。'}]},
+{n:2,id:'s2',t:'找資料',d:'先廣泛搜尋建立資料地圖，再找反方觀點和關鍵字。',p:[
+{t:'建立資料地圖',tool:'建議：Perplexity、Gemini Deep Research 等可聯網工具',
+g:`請針對【子問題】搜尋資料，優先找：
+- 台灣政府機關的報告或統計（教育部、國發會等）
+- 同儕審查的學術論文
+- 近 3 年內的資料
+每筆資料請列出：標題、作者或機構、年份、連結、一句話重點。
+找不到可靠來源的部分請直接說找不到，不要自行補充。`,
+e:`請搜尋「生成式 AI（如 ChatGPT、Gemini）對國中生或中學生寫作影響」的相關資料，優先找：
+- 台灣教育部或國教院的相關政策、指引（例如中小學生成式 AI 使用指引）
+- 同儕審查的學術論文，包含國外以 secondary school / middle school 為對象的研究
+- 2023 年之後的資料
+每筆資料請列出：標題、作者或機構、年份、連結、研究對象、一句話重點。
+找不到可靠來源的部分請直接說找不到，不要自行補充。`},
+{t:'找反方觀點',tool:'可聯網工具',
+g:`針對【主張或結論】，請找出持反對意見或提出限制的研究與觀點，
+並說明他們的理由與證據。`,
+e:`針對「生成式 AI 能提升國中生的寫作能力」這個主張，
+請找出持反對意見或提出限制的研究與觀點，例如：
+降低獨立思考、寫作能力退化、過度依賴、作品同質化、抄襲問題。
+請說明他們的理由與證據。`},
+{t:'推薦搜尋關鍵字',tool:'任何對話型 AI',
+g:`我要在華藝線上圖書館和臺灣博碩士論文系統查【題目】的相關文獻，
+請給我中英文關鍵字組合各 5 組，包含同義詞和相關術語。`,
+e:`我要在華藝線上圖書館、臺灣博碩士論文系統和 Google Scholar
+查「${T}」的文獻，
+請給我中英文關鍵字組合各 5 組，包含同義詞和相關術語
+（例如：生成式人工智慧、ChatGPT、寫作教學、作文、國中、
+generative AI, writing instruction, secondary students）。`}]},
+{n:3,id:'s3',t:'整理與綜合',d:'把多份資料整理成表格，找出一致、矛盾和缺口。',p:[
+{t:'整理比較表',tool:'建議：NotebookLM 上傳資料後使用',
+g:`請只根據我上傳的資料，整理成比較表，欄位為：
+來源｜研究對象｜研究方法｜主要發現｜研究限制
+如果某欄位在資料中找不到，請填「未提及」，不要推測。`,
+e:`請只根據我上傳的資料，整理成比較表，欄位為：
+來源｜國家／地區｜研究對象（年級、人數）｜寫作類型｜研究方法｜主要發現｜研究限制
+如果某欄位在資料中找不到，請填「未提及」，不要推測。`},
+{t:'找矛盾與缺口',tool:'NotebookLM 或對話型 AI',
+g:`請比較這些資料：
+1. 哪些結論彼此一致？
+2. 哪些結論互相矛盾？可能原因是什麼（樣本、方法、年份不同）？
+3. 還有哪些問題是這些資料都沒有回答的？`,
+e:`請比較這些關於生成式 AI 與寫作的研究：
+1. 哪些結論彼此一致？
+2. 哪些結論互相矛盾？可能原因是什麼（年級、母語或外語寫作、使用方式、研究時間長短）？
+3. 有哪些問題是這些資料都沒有回答的？特別是台灣國中生的情境。`},
+{t:'整理成大綱',tool:'任何對話型 AI',
+g:`根據上面的整理，請幫我擬一份報告大綱，
+每一段標註要用到哪幾筆資料作為證據。`,
+e:`根據上面的整理，請幫我擬一份「${T}」報告大綱，
+包含：研究背景、正面影響、負面影響與風險、影響的關鍵條件（例如怎麼用才有效）、
+對教學的建議。每一段標註要用到哪幾筆資料作為證據。`}]},
+{n:4,id:'s4',t:'查證',d:'讓 AI 自我檢查、逐條核對引用，再換一個 AI 交叉驗證。',p:[
+{t:'AI 自我檢查',tool:'接在 AI 的回答後面',
+g:`請檢查你上面的回答，逐一標示：
+✅ 有明確來源且可查證
+⚠️ 有來源但可能過時或需要確認
+❌ 沒有明確來源，是推論或概括`,
+e:`請檢查你上面關於生成式 AI 與國中生寫作的回答，逐一標示：
+✅ 有明確來源且可查證
+⚠️ 有來源但可能過時，或研究對象不是國中生（例如大學生）
+❌ 沒有明確來源，是推論或概括`},
+{t:'逐條驗證引用',tool:'可聯網工具',
+g:`以下是我報告中引用的文獻：【貼上清單】。
+請逐條確認：作者、年份、標題、期刊是否正確，以及這篇文獻是否真的存在。
+不確定的請直接標「無法確認」，我會自己去查。`,
+e:`以下是我報告中引用的文獻：【貼上清單】。
+請逐條確認：作者、年份、標題、期刊是否正確，以及這篇文獻是否真的存在。
+也請標出研究對象是哪個年齡層，因為我要確認是否適用於國中生。
+不確定的請直接標「無法確認」，我會自己去查。`,
+en:'AI 確認過還不夠，最後仍要自己點進原文看一次。'},
+{t:'台灣脈絡檢查',tool:'任何對話型 AI',
+g:`請檢查以下內容是否有：
+1. 把中國或其他國家的政策、數據誤當成台灣的
+2. 使用中國用語（例：視頻、質量、信息）
+3. 過時的台灣教育政策或課綱內容
+內容：【貼上】`,
+e:`請檢查以下內容是否有：
+1. 把中國或其他國家的政策、數據誤當成台灣的
+2. 使用中國用語（例：視頻、質量、信息、作文水平）
+3. 與現行 108 課綱國語文寫作學習表現或國中教育會考寫作測驗不符的描述
+內容：【貼上】`},
+{t:'交叉驗證',tool:'換另一個 AI 工具使用',
+g:`有另一個 AI 給了以下說法：【貼上】。
+請判斷哪些部分正確、哪些可能有誤，並說明你的依據。`,
+e:`有另一個 AI 對「${T}」給了以下說法：【貼上】。
+請判斷哪些部分正確、哪些可能有誤，並說明你的依據。`}]},
+{n:5,id:'s5',t:'撰寫與審查',d:'結論自己下，AI 幫你找漏洞、檢查推論、潤飾文字。',p:[
+{t:'審查委員模式',tool:'任何對話型 AI',
+g:`請扮演嚴格的審查委員，閱讀我的報告，指出：
+1. 證據不足的主張
+2. 推論跳躍的段落
+3. 可能的偏誤或沒考慮到的反例
+4. 最需要補強的三個地方
+報告：【貼上】`,
+e:`請扮演教育研究領域的嚴格審查委員，閱讀我這份
+「${T}」報告，指出：
+1. 證據不足的主張
+2. 推論跳躍的段落（特別是把大學生或外語寫作的研究結果直接套用到國中生）
+3. 可能的偏誤或沒考慮到的反例
+4. 最需要補強的三個地方
+報告：【貼上】`},
+{t:'結論強度檢查',tool:'任何對話型 AI',
+g:`我的結論是：【結論】。
+請評估這個結論是否被我的證據充分支持，
+如果過度推論，請建議比較保守、準確的寫法。`,
+e:`我的結論是：【例：生成式 AI 在教師引導下，能提升國中生的作文修改能力】。
+請評估這個結論是否被我的證據充分支持，
+如果過度推論，請建議比較保守、準確的寫法。`},
+{t:'潤飾文字（不改內容）',tool:'任何對話型 AI',
+g:`請潤飾以下文字的通順度與用詞，使用台灣繁體中文，
+不要新增任何事實、數據或引用，也不要改變我的論點。
+【貼上】`,
+e:`請潤飾以下文字的通順度與用詞，使用台灣繁體中文，
+不要新增任何事實、數據或引用，也不要改變我的論點。
+【貼上】`}]}
+];
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let mode='g',topic='';
+try{mode=localStorage.getItem('pk-mode')||'g';topic=localStorage.getItem('pk-topic')||''}catch(e){}
+
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+$('nav').innerHTML=S.map(s=>`<a href="#${s.id}"><span class="num">${s.n}</span>${s.t}</a>`).join('')+'<a href="#toolbox">查證工具箱</a>';
+
+function text(p){
+  if(mode==='e')return p.e;
+  const v=topic.trim();
+  return v?p.g.split('【題目】').join(v):p.g;
+}
+function render(){
+  $('stages').innerHTML=S.map(s=>`<section class="stage" id="${s.id}">
+    <div class="shead"><div class="badge">${s.n}</div><div><h2>${s.t}</h2><p>${s.d}</p></div></div>
+    ${s.p.map((p,i)=>`<article class="card">
+      <div class="chead"><div><h3><span class="num">${s.n}-${i+1}</span>${p.t}</h3><span class="tag">${p.tool}</span></div>
+      <button type="button" class="copy" data-k="${s.n}-${i}">${icon}<span>複製</span></button></div>
+      <pre>${esc(text(p)).replace(/【[^】]*】/g,m=>'<mark>'+m+'</mark>')}</pre>
+      ${p.en&&mode==='e'||p.en&&s.n===4?`<div class="note">${p.en}</div>`:''}
+    </article>`).join('')}
+  </section>`).join('');
+}
+function setMode(m){
+  mode=m;
+  $('mGen').setAttribute('aria-pressed',m==='g');
+  $('mEx').setAttribute('aria-pressed',m==='e');
+  $('genBox').hidden=m!=='g';$('exBox').hidden=m!=='e';
+  try{localStorage.setItem('pk-mode',m)}catch(e){}
+  render();
+}
+$('mGen').addEventListener('click',()=>setMode('g'));
+$('mEx').addEventListener('click',()=>setMode('e'));
+$('topic').value=topic;
+$('topic').addEventListener('input',e=>{topic=e.target.value;try{localStorage.setItem('pk-topic',topic)}catch(x){}render()});
+
+function fallback(t){
+  const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+  document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok;
+}
+$('stages').addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  const [n,i]=b.dataset.k.split('-').map(Number);
+  const t=text(S[n-1].p[i]);
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(x){ok=fallback(t)}
+  const l=b.querySelector('span');
+  b.classList.add('done');l.textContent=ok?'已複製':'請手動選取';
+  setTimeout(()=>{b.classList.remove('done');l.textContent='複製'},1800);
+});
+setMode(mode);
+}
+</script>
+</body>
+</html>
