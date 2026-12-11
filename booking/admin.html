@@ -691,6 +691,14 @@ document.addEventListener('click', function (e) {
       load();
     }).catch(function (err) { toast('失敗：' + errText(err)); b.disabled = false; });
   }
+  if (act === 'cancel') {
+    if (!confirm('確定取消「' + (b.getAttribute('data-name') || '這場') + '」嗎？\n行事曆上的研習會一起刪除，時段會重新開放。系統不會通知對方，請記得親自告知。')) return;
+    b.disabled = true; b.textContent = '取消中…';
+    api('api_cancelBooking', KEY, id).then(function (r) {
+      toast(r.ok ? r.messages.join('；') : r.msg);
+      if (r.ok) reloadDay(); else { b.disabled = false; b.textContent = '取消預約'; }
+    }).catch(function (err) { toast('失敗：' + errText(err)); b.disabled = false; b.textContent = '取消預約'; });
+  }
   if (act === 'unblock') {
     api('api_removeBlock', KEY, id).then(function (r) { toast(r.msg); if ($('#dayModal').classList.contains('show')) reloadDay(); else load(); });
   }
@@ -718,7 +726,8 @@ function openDay(d) {
   (d.bookings || []).forEach(function (b) {
     rows.push({ k: toMin(b.start), h: '<li class="ag ' + (b.status === 'pending' ? 'pend' : 'conf') + '"><span class="tm">' + esc(b.timeText) + '</span>' +
       '<span class="bd"><b>' + esc(b.school) + '</b> <span class="kind">' + esc(b.statusText) + '</span><span class="sub">' + esc(b.modeText + '｜' + b.contact + '｜' + b.reach + '｜' + b.topic) + '</span></span>' +
-      (b.status === 'pending' ? '<span class="actions"><button class="abby-btn abby-btn-primary sm" data-act="approve" data-id="' + esc(b.id) + '">批准</button><button class="abby-btn abby-btn-secondary sm" data-act="reject" data-id="' + esc(b.id) + '">拒絕</button></span>' : '') + '</li>' });
+      (b.status === 'pending' ? '<span class="actions"><button class="abby-btn abby-btn-primary sm" data-act="approve" data-id="' + esc(b.id) + '">批准</button><button class="abby-btn abby-btn-secondary sm" data-act="reject" data-id="' + esc(b.id) + '">拒絕</button></span>'
+        : b.status === 'confirmed' ? '<span class="actions"><button class="abby-btn abby-btn-secondary sm" data-act="cancel" data-id="' + esc(b.id) + '" data-name="' + esc(b.school + ' ' + b.timeText) + '">取消預約</button></span>' : '') + '</li>' });
   });
   (d.blocks || []).forEach(function (b) {
     rows.push({ k: b.allDay ? -1 : toMin(b.start), h: '<li class="ag blk"><span class="tm">' + (b.allDay ? '整天' : fmtMin(toMin(b.start)) + '-' + fmtMin(toMin(b.end))) + '</span>' +
