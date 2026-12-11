@@ -428,7 +428,7 @@ function chipHtml(t) { return '<span class="chip t-' + t.type + (/寒假|暑假/
 function linesHtml(lines, empty) {
   if (!lines.length) return esc(empty);
   return lines.map(function (ln) {
-    var m = /^(\d{1,2}\/\d{1,2}（.）)(.*?)(　.*)?$/.exec(ln);
+    var m = /^(\d{1,2}\/\d{1,2}（.）(?:-\d{1,2}\/\d{1,2}（.）)?)(.*?)(　.*)?$/.exec(ln);
     if (!m) return esc(ln);
     return esc(m[1]) + '<span class="' + (m[2] === '全天' ? 'l-full' : 'l-part') + '">' + esc(m[2]) + '</span>' + (m[3] ? '<span class="l-tag">' + esc(m[3]) + '</span>' : '');
   }).join('\n');
