@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<base target="_self">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>研習預約確認</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Abby 陪你簡單用 AI｜品牌 CSS（2026-10-23 定稿）
+   用法：<link rel="stylesheet" href="abby-brand.css">
+   字型另外載入：
+   https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Lexend:wght@400;600;700&display=swap
+   ========================================================== */
+
+:root{
+  /* 色彩 */
+  --abby-indigo:#3B3486;        /* 主色：Logo、標題、主要按鈕 */
+  --abby-indigo-hover:#2E2870;
+  --abby-ink:#1C1F33;           /* 文字 */
+  --abby-muted:#5B5E73;         /* 次要文字 */
+  --abby-line:#E3E3EC;          /* 分隔線、框線 */
+  --abby-bg:#FFFFFF;            /* 底色 */
+  --abby-bg-alt:#FAFAFC;        /* 區塊交替底色 */
+  --abby-lav:#B9B3E3;           /* 薰衣草：Logo 小人、插圖 */
+  --abby-lav-soft:#E6E3F7;      /* 淡薰衣草：卡片、提示框底色 */
+  --abby-apricot:#F4B48C;       /* 杏桃：重點，只放墨藍字 */
+  --abby-apricot-strong:#E39A6E;/* 杏桃按鈕底色（2026-10-23 定案，墨藍字對比 7.1） */
+  --abby-apricot-soft:#FDE9DC;  /* 淡杏桃：標記底色 */
+  --abby-apricot-ink:#A4552A;   /* 杏桃色的字（白底上用） */
+  --abby-success:#2F7D5B;
+  --abby-error:#B3261E;
+  --abby-on-primary:#FFFFFF;
+
+  /* 字型 */
+  --abby-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --abby-font-num:"Lexend","Noto Sans TC",sans-serif;   /* 數字、英文標題 */
+
+  /* 字級（px／行高） */
+  --abby-h1:clamp(30px,4.6vw,44px);
+  --abby-h2:clamp(24px,3.4vw,30px);
+  --abby-h3:20px;
+  --abby-body:16px;
+  --abby-small:14px;
+  --abby-caption:13px;
+
+  /* 間距（4 的倍數） */
+  --abby-s1:4px;--abby-s2:8px;--abby-s3:12px;--abby-s4:16px;--abby-s5:24px;--abby-s6:32px;--abby-s7:48px;--abby-s8:64px;
+
+  /* 圓角與陰影 */
+  --abby-r-sm:8px;--abby-r-md:12px;--abby-r-lg:16px;--abby-r-pill:999px;
+  --abby-shadow-1:0 1px 2px rgba(28,31,51,.06),0 2px 8px rgba(28,31,51,.05);
+  --abby-shadow-2:0 8px 24px rgba(28,31,51,.10);
+
+  color-scheme:light;
+}
+
+/* 深色模式：主色改用薰衣草，按鈕文字改深色 */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --abby-indigo:#B9B3E3;--abby-indigo-hover:#CFCAEE;--abby-on-primary:#14162A;
+    --abby-ink:#ECECF4;--abby-muted:#A9ABC0;--abby-line:#2C3048;
+    --abby-bg:#14162A;--abby-bg-alt:#1C1F33;--abby-lav-soft:#26294A;
+    --abby-apricot-soft:#3A2B2A;--abby-apricot-ink:#F4B48C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --abby-indigo:#B9B3E3;--abby-indigo-hover:#CFCAEE;--abby-on-primary:#14162A;
+  --abby-ink:#ECECF4;--abby-muted:#A9ABC0;--abby-line:#2C3048;
+  --abby-bg:#14162A;--abby-bg-alt:#1C1F33;--abby-lav-soft:#26294A;
+  --abby-apricot-soft:#3A2B2A;--abby-apricot-ink:#F4B48C;
+  color-scheme:dark;
+}
+
+/* ---------- 基礎 ---------- */
+.abby{font-family:var(--abby-font);font-size:var(--abby-body);line-height:1.75;color:var(--abby-ink);background:var(--abby-bg);-webkit-text-size-adjust:100%}
+.abby *,.abby *::before,.abby *::after{box-sizing:border-box}
+.abby ::selection{background:var(--abby-lav-soft);color:var(--abby-ink)}
+/* 基礎樣式用 :where() 降低優先順序，元件與自訂樣式一定蓋得過 */
+:where(.abby) :where(h1,h2,h3){color:var(--abby-ink);text-wrap:balance;margin:0}
+:where(.abby) :where(h1){font-size:var(--abby-h1);font-weight:900;line-height:1.25}
+:where(.abby) :where(h2){font-size:var(--abby-h2);font-weight:900;line-height:1.3}
+:where(.abby) :where(h3){font-size:var(--abby-h3);font-weight:700;line-height:1.4}
+:where(.abby) :where(p){margin:0 0 1em;max-width:68ch}
+:where(.abby) :where(a){color:var(--abby-indigo);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.abby :focus-visible{outline:2px solid var(--abby-indigo);outline-offset:3px}
+.abby .num{font-family:var(--abby-font-num);font-variant-numeric:tabular-nums}
+.abby .hl{color:var(--abby-indigo)}
+.abby .mark{background:linear-gradient(transparent 60%,var(--abby-apricot-soft) 60%);padding:0 .1em}
+
+/* ---------- 按鈕 ---------- */
+.abby-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;border:1.5px solid transparent;border-radius:var(--abby-r-sm);padding:11px 22px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.abby-btn-primary{background:var(--abby-indigo);color:var(--abby-on-primary)}
+.abby-btn-primary:hover{background:var(--abby-indigo-hover)}
+.abby-btn-secondary{background:transparent;color:var(--abby-indigo);border-color:var(--abby-indigo)}
+.abby-btn-secondary:hover{background:var(--abby-lav-soft)}
+.abby-btn-accent{background:var(--abby-apricot-strong);color:#1C1F33}   /* 杏桃按鈕：一頁最多一個 */
+.abby-btn-accent:hover{background:#D98C5C}
+.abby-btn:disabled,.abby-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+
+/* ---------- 卡片、標籤、提示 ---------- */
+.abby-card{background:var(--abby-bg);border:1px solid var(--abby-line);border-radius:var(--abby-r-md);padding:var(--abby-s5);box-shadow:var(--abby-shadow-1)}
+.abby-tag{display:inline-block;font-size:var(--abby-caption);font-weight:500;line-height:1.4;padding:2px 10px;border-radius:var(--abby-r-pill);background:var(--abby-lav-soft);color:var(--abby-indigo)}
+.abby-tag-warm{background:var(--abby-apricot-soft);color:var(--abby-apricot-ink)}
+.abby-callout{background:var(--abby-lav-soft);border-radius:var(--abby-r-md);padding:var(--abby-s4) var(--abby-s5)}
+.abby-callout > b:first-child{display:block;color:var(--abby-indigo);margin-bottom:4px}
+
+/* Abby 小提醒（IP 人物出場的唯一固定位置之一） */
+.abby-tip{display:flex;gap:var(--abby-s4);align-items:flex-end;background:var(--abby-lav-soft);border-radius:var(--abby-r-lg);padding:var(--abby-s4) var(--abby-s5) 0}
+.abby-tip img{width:72px;height:auto;flex:none;display:block}
+.abby-tip > div{padding-bottom:var(--abby-s4)}
+.abby-tip b{display:block;color:var(--abby-indigo)}
+
+/* ---------- 步驟 ---------- */
+.abby-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:var(--abby-s4)}
+.abby-steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:var(--abby-s3);align-items:start}
+.abby-steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--abby-apricot);color:#1C1F33;font-family:var(--abby-font-num);font-weight:700}
+
+/* ---------- 表格 ---------- */
+.abby-table{border-collapse:collapse;width:100%;font-size:15px}
+.abby-table th,.abby-table td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--abby-line)}
+.abby-table th{font-size:var(--abby-caption);font-weight:500;color:var(--abby-muted);background:var(--abby-bg-alt)}
+.abby-table td.num{text-align:right}
+
+/* ---------- 署名卡（教材、網頁結尾） ---------- */
+.abby-signature{display:flex;align-items:center;justify-content:space-between;gap:var(--abby-s5);background:var(--abby-bg-alt);border:1px solid var(--abby-line);border-radius:var(--abby-r-lg);padding:var(--abby-s5)}
+.abby-signature .lk{display:flex;align-items:center;gap:var(--abby-s3)}
+.abby-signature .lk img{width:48px;height:48px;flex:none}
+.abby-signature .n1{font-weight:900;font-size:18px;line-height:1.25}
+.abby-signature .n2{font-size:var(--abby-small);color:var(--abby-muted)}
+.abby-signature .tagline{font-weight:700;color:var(--abby-indigo);font-size:15px}
+.abby-signature .side{display:flex;align-items:center;gap:6px}
+.abby-fb{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--abby-indigo);transition:background .2s}
+.abby-fb:hover{background:var(--abby-lav-soft)}
+.abby-fb svg{width:24px;height:24px;fill:currentColor}
+
+@media (max-width:640px){.abby-signature{flex-direction:column;align-items:flex-start}}
+
+@media (prefers-reduced-motion:reduce){.abby *{transition:none!important;animation:none!important}}
+/* ==================== 檔期系統（月曆與頁面） ==================== */
+body.abby{margin:0;background:var(--abby-bg-alt)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .t1{font-weight:900;font-size:20px;line-height:1.2;color:var(--abby-ink)}
+.brand .t2{font-size:13px;color:var(--abby-muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.abby-btn.sm{padding:7px 14px;font-size:14px}
+.muted{color:var(--abby-muted);font-size:13px}
+.section{background:#fff;border:1px solid var(--abby-line);border-radius:16px;padding:20px;margin-bottom:18px}
+.section h2{font-size:20px;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--abby-muted);margin:6px 0 14px}
+.legend i{display:inline-block;width:22px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--abby-line)}
+.legend .lg-free{background:var(--abby-lav-soft)}
+.legend .lg-part{background:#fff;border-color:var(--abby-apricot-ink)!important}
+.legend .lg-closed{background:repeating-linear-gradient(45deg,#F8F8FA 0 4px,#C9CAD4 4px 5px)}
+.legend .lg-break{background:#fff;box-shadow:inset 0 3px 0 var(--abby-apricot)}
+.legend .lg-pending{background:var(--abby-apricot-soft)}
+
+/* 月曆（2026-12-11 依 Abby 提供的圖改：一次一個月、大日期、整格底色） */
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.navbtn{font:inherit;font-weight:700;font-size:16px;line-height:1.2;border:1.5px solid var(--abby-line);background:#fff;border-radius:999px;padding:12px 24px;color:var(--abby-ink);cursor:pointer;white-space:nowrap}
+.navbtn:hover:not(:disabled){border-color:var(--abby-indigo);color:var(--abby-indigo)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.caltitle{text-align:center;min-width:0}
+.caltitle .ym{white-space:nowrap;font-weight:900;font-size:clamp(24px,5.2vw,36px);line-height:1.15;color:var(--abby-ink)}
+.caltitle .ym .n{font-family:var(--abby-font-num);font-weight:700}
+.caltitle .sub{font-size:13px;color:var(--abby-muted);margin-top:2px}
+.cal{border:1.5px solid var(--abby-line);border-radius:18px;overflow:hidden;background:#fff}
+.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk{border-bottom:1.5px solid var(--abby-line)}
+.wk div{text-align:center;padding:12px 0;font-size:15px;color:var(--abby-muted)}
+.wk .we{color:var(--abby-apricot-ink)}
+.cell{position:relative;min-height:124px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;background:#fff;border-right:1px solid var(--abby-line);border-bottom:1px solid var(--abby-line);min-width:0}
+.days .cell:nth-child(7n){border-right:0}
+.cell.blank{background:#FCFCFD}
+.cell .dn{font-family:var(--abby-font-num);font-weight:600;font-size:clamp(20px,3.2vw,30px);line-height:1;color:var(--abby-ink)}
+.cell.closed{background:repeating-linear-gradient(45deg,#F8F8FA 0 8px,#C9CAD4 8px 10px)}
+.cell.closed .dn{color:#8B8DA0}
+.cell.full{background:var(--abby-lav-soft)}
+.cell.partial{background:#fff}
+.cal{container-type:inline-size}
+/* 時段同一行：字級跟著月曆寬度縮放，格子太窄（手機）才在「-」後換行 */
+.slot{font-family:var(--abby-font-num);font-weight:700;font-size:clamp(12px,2.1vw,17px);font-size:clamp(12px,2.05cqi,18px);line-height:1.3;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cell.outlook{background:#fff}
+.cell.outlook.we .dn{color:#8B8DA0}
+.chip.t-holiday{color:var(--abby-apricot-ink);border-color:var(--abby-apricot)}
+.outlook-note{background:var(--abby-bg-alt);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14.5px;text-align:center;color:var(--abby-ink)}
+.ev.blk{background:#EDEDF2;color:#5B5E73;font-weight:700}
+/* 段落跟著版面寬度排，不另外限制行寬 */
+.abby .section p,.abby .dialog p{max-width:none}
+.intro{margin:0 0 4px;font-size:16px;line-height:1.8}
+/* 後台：某一天的完整行程 */
+.agenda li{align-items:flex-start}
+.agenda .tm{min-width:104px;color:var(--abby-ink)}
+.agenda .bd{flex:1;min-width:0}
+.agenda .bd .sub{display:block;font-size:13px;color:var(--abby-muted);margin-top:2px}
+.agenda .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.agenda .kind{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--abby-apricot-soft);color:var(--abby-apricot-ink)}
+.agenda li.blk{background:repeating-linear-gradient(45deg,#FAFAFC 0 8px,#ECECF1 8px 10px);border-radius:8px;padding:6px 8px;border-bottom:0}
+.agenda li.pend,.agenda li.conf{background:var(--abby-apricot-soft);border-radius:8px;padding:6px 8px;border-bottom:0}
+.dayblock{margin-top:16px;padding:14px;border:1.5px dashed var(--abby-line);border-radius:12px;background:#FCFCFD}
+/* 單選按鈕做成一排膠囊 */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg label{display:block;margin:0;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:7px 14px;border-radius:999px;border:1.5px solid var(--abby-line);font-size:14.5px;font-weight:700;color:var(--abby-ink);background:#fff}
+.seg input:checked+span{background:var(--abby-indigo);border-color:var(--abby-indigo);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--abby-apricot);outline-offset:2px}
+/* 前台：其他時間請聯絡我 */
+.callout{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,var(--abby-lav-soft),#FFF6EF);border:1px solid var(--abby-line)}
+.callout .ic{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--abby-indigo);display:flex;align-items:center;justify-content:center}
+.callout b{font-size:16.5px;color:var(--abby-ink)}
+.callout p{margin:4px 0 10px;font-size:15px;line-height:1.7}
+.cell.full .slot{color:var(--abby-indigo)}
+.cell.partial .slot{color:var(--abby-apricot-ink)}
+.chip{display:inline-block;max-width:100%;font-size:13px;line-height:1.3;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--abby-line);color:var(--abby-indigo);text-align:center}
+.chip.t-cny,.chip.t-start{color:var(--abby-apricot-ink)}
+.cell.today{box-shadow:inset 0 0 0 3px var(--abby-indigo)}
+.cell.open,.admin .cell[role=button]{cursor:pointer}
+.cell.open:hover,.admin .cell[role=button]:hover{box-shadow:inset 0 0 0 2px var(--abby-indigo)}
+.cell.today.open:hover{box-shadow:inset 0 0 0 3px var(--abby-indigo)}
+.why{font-size:11.5px;color:#5B5E73;line-height:1.35;background:rgba(255,255,255,.92);border-radius:5px;padding:1px 5px}
+.evs{display:flex;flex-direction:column;gap:2px;width:100%;margin-top:auto}
+.ev{font-size:11.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--abby-ink);background:rgba(255,255,255,.92);border-radius:4px;padding:0 4px;max-width:100%}
+.ev b{font-family:var(--abby-font-num);font-weight:600;margin-right:3px}
+.ev .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}
+.ev.pend{background:var(--abby-apricot-soft);color:var(--abby-apricot-ink);font-weight:700}
+.ev.conf{background:#fff;color:var(--abby-indigo);font-weight:700;border:1px solid var(--abby-lav)}
+.ev.more{color:var(--abby-muted);background:none}
+
+/* 文字清單 */
+.listbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 10px}
+select,input,textarea{font:inherit;font-size:15px;color:var(--abby-ink);border:1.5px solid var(--abby-line);border-radius:8px;padding:8px 10px;background:#fff;max-width:100%}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--abby-indigo);outline-offset:1px;border-color:transparent}
+.lines{font-family:var(--abby-font-num),var(--abby-font);font-size:15.5px;line-height:1.9;background:var(--abby-bg-alt);border-radius:10px;padding:12px 16px;margin:0;white-space:pre-wrap;min-height:48px}
+.note{margin-top:10px;font-size:14.5px;color:var(--abby-ink)}
+
+/* 待確認 */
+.pend-list{display:grid;gap:10px}
+.pcard{border:1.5px solid var(--abby-apricot);background:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.pcard .what{font-weight:700}
+.pcard .meta{font-size:13px;color:var(--abby-muted)}
+
+/* 視窗 */
+.modal{position:fixed;inset:0;background:rgba(28,31,51,.45);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:50;overflow-y:auto}
+.modal.show{display:flex}
+.dialog{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:20px 20px 16px;box-shadow:var(--abby-shadow-2);position:relative}
+.dialog h3{font-size:19px;margin:0 0 4px;padding-right:36px}
+.xbtn{position:absolute;right:12px;top:10px;border:0;background:none;font-size:26px;line-height:1;color:var(--abby-muted);cursor:pointer;padding:4px 8px}
+.form{display:grid;gap:10px;margin-top:10px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .req::after{content:' *';color:var(--abby-apricot-ink)}
+.radio{display:flex;gap:16px;font-weight:400}
+.radio label{display:flex;align-items:center;gap:6px;font-weight:400}
+.msg{padding:10px 12px;border-radius:8px;font-size:14px;margin-top:8px;display:none}
+.msg.err{display:block;background:#FCEBEA;color:var(--abby-error)}
+.msg.ok{display:block;background:#E8F4EE;color:var(--abby-success)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:10px 0}
+.kv dt{color:var(--abby-muted)}
+.kv dd{margin:0}
+.dlist{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:6px}
+.dlist li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14.5px;border-bottom:1px dashed var(--abby-line);padding-bottom:6px}
+.dlist .tm{font-family:var(--abby-font-num);font-weight:600;min-width:92px;display:inline-block}
+.sub{font-size:13px;color:var(--abby-muted)}
+.linkbox{display:flex;gap:8px}
+.linkbox input{flex:1;min-width:0;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--abby-ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;display:none;max-width:90vw}
+.toast.show{display:block}
+.loading{padding:40px;text-align:center;color:var(--abby-muted)}
+.foot{margin-top:24px}
+
+@media (max-width:700px){
+  .wrap{padding:14px 8px 40px}
+  .section{padding:14px 10px;border-radius:12px}
+  .navbtn{padding:8px 11px;font-size:13.5px}
+  .caltitle .ym{font-size:21px}
+  .caltitle .sub{font-size:11.5px}
+  .wk div{font-size:13px;padding:8px 0}
+  .cell{min-height:104px;padding:6px 4px 8px;gap:5px}
+  .admin .cell{min-height:110px}
+  .chip{font-size:11px;padding:2px 6px}
+  .slot{font-size:13px}
+  .admin .evs .ev:not(.pend):not(.conf){display:none}
+  .admin .evs .ev.more{display:none}
+  .why{display:none}
+  .form .row{grid-template-columns:1fr}
+  .brand .t1{font-size:17px}
+}
+
+/* ==================== 配色 v2（2026-12-11 Abby：以品牌色為底，加輔助色提高變化） ====================
+   一個顏色只代表一件事：綠＝可預約、杏桃＝部分時段／開學、藍＝寒暑假、玫瑰＝國定假日、
+   鵝黃＝待確認、靛紫＝已預約與主色、灰斜線＝不能預約。輔助色只用在小面積。 */
+:root{
+  --c-green:#23704F;--c-green-soft:#E4F2EA;--c-green-mid:#8CC7A8;
+  --c-blue:#2F6497;--c-blue-soft:#E3EEF8;
+  --c-yellow:#7A5600;--c-yellow-soft:#FFF1C7;--c-yellow-mid:#F2C84B;
+  --c-rose:#A63D5A;--c-rose-soft:#FAE5EB;
+}
+/* 頁首：靛紫色帶＋深色底版 Logo（大人改白） */
+.topbar{background:var(--abby-indigo);border-radius:16px;padding:14px 18px;box-shadow:var(--abby-shadow-1)}
+.topbar .brand .t1{color:#fff}
+.topbar .brand .t2{color:#D9D5F2}
+.topbar #logo circle[fill="#3B3486"]{fill:#fff}
+.topbar #logo path[stroke="#3B3486"]{stroke:#fff}
+.topbar .abby-btn-primary{background:var(--abby-apricot-strong);color:var(--abby-ink);border-color:var(--abby-apricot-strong)}
+.topbar .abby-btn-primary:hover{background:var(--abby-apricot);border-color:var(--abby-apricot)}
+.topbar .abby-btn-secondary{background:#fff;border-color:#fff;color:var(--abby-indigo)}
+.topbar .abby-btn-secondary:hover{background:var(--abby-lav-soft);border-color:var(--abby-lav-soft)}
+.abby-btn .bi{width:16px;height:16px;margin-right:6px;flex:none}
+/* 月份標題下的杏桃短線、星期列淡紫底 */
+.caltitle .ym::after{content:'';display:block;width:44px;height:4px;border-radius:2px;background:var(--abby-apricot);margin:7px auto 0}
+.wk{background:#F6F5FC}
+/* 月曆格子 */
+.cell.full{background:var(--c-green-soft)}
+.cell.full .slot{color:var(--c-green)}
+.cell.partial::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--abby-apricot)}
+.cell.today{box-shadow:inset 0 0 0 3px var(--abby-indigo)}
+/* 學校行事標籤：依類別上色 */
+.chip{border:1px solid rgba(255,255,255,.9);background:var(--abby-lav-soft);color:var(--abby-indigo)}
+.chip.is-break{background:var(--c-blue-soft);color:var(--c-blue)}
+.chip.t-start{background:var(--abby-apricot-soft);color:var(--abby-apricot-ink)}
+.chip.t-cny,.chip.t-holiday{background:var(--c-rose-soft);color:var(--c-rose)}
+/* 圖例 */
+.legend .lg-free{background:var(--c-green-soft);border-color:var(--c-green-mid)}
+.legend .lg-part{background:#fff;border-color:var(--abby-line)!important;box-shadow:inset 4px 0 0 var(--abby-apricot)}
+.legend .lg-pending{background:var(--c-yellow-soft);border-color:var(--c-yellow-mid)}
+.legend .lg-conf{background:var(--abby-indigo);border-color:var(--abby-indigo)}
+/* 後台：待確認＝鵝黃、已預約＝靛紫、屏蔽＝灰 */
+.ev.pend{background:var(--c-yellow-soft);color:var(--c-yellow)}
+.ev.conf{background:var(--abby-indigo);color:#fff;border:0}
+.agenda li.pend{background:var(--c-yellow-soft)}
+.agenda li.pend .kind{background:var(--c-yellow-mid);color:var(--abby-ink)}
+.agenda li.conf{background:var(--abby-lav-soft)}
+.agenda li.conf .kind{background:var(--abby-indigo);color:#fff}
+.pcard{border:1.5px solid var(--c-yellow-mid);border-left-width:6px;background:#FFFDF5}
+#pendSec{border-color:var(--c-yellow-mid)}
+#pendSec .abby-tag{background:var(--c-yellow-soft);color:var(--c-yellow)}
+/* 區塊標題前的色點 */
+.section h2::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--abby-apricot);margin-right:8px;vertical-align:2px}
+/* 文字列表：全天綠字、時段杏桃字、學校行事淡色 */
+.lines .l-full{color:var(--c-green);font-weight:700}
+.lines .l-part{color:var(--abby-apricot-ink);font-weight:700}
+.lines .l-tag{color:var(--c-blue);font-size:.92em}
+.outlook-note{background:var(--c-blue-soft);color:var(--c-blue)}
+/* 頁首標題：粗體 900 太擠，改 700 並加一點字距 */
+.topbar .brand .t1{font-weight:700;letter-spacing:.06em}
+
+/* 方案 2：部分時段維持白底，只在時段文字後面加淡杏小底塊，拿掉左邊條 */
+.cell.partial::before{display:none}
+.cell.partial .slot{background:var(--abby-apricot-soft);border-radius:6px;padding:2px 7px}
+.legend .lg-part{background:linear-gradient(var(--abby-apricot-soft),var(--abby-apricot-soft)) center/14px 8px no-repeat #fff;border-color:var(--abby-line)!important;box-shadow:none}
+</style>
+
+</head>
+<body class="abby">
+<div class="wrap" style="max-width:560px">
+  <header class="topbar"><div class="brand"><span id="logo"></span><div><div class="t1">研習預約確認</div><div class="t2">只有收到通知信的你能開這個頁面</div></div></div></header>
+  <section class="section" id="box"><div class="loading">讀取中…</div></section>
+</div>
+<script>window.API_URL = "https://script.google.com/macros/s/AKfycbzl6mCNjzzjT4ieIsAMNRH3YGwP03qzbWPRO6GSgd-MuVSzx_FQVH-J2p5nMD7lw19uMA/exec";</script><script>
+/* Client.html — 前台、後台、確認頁共用：呼叫伺服器、畫月曆、小工具 */
+var LOGO_SVG = '<svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Abby 陪你簡單用 AI"><circle cx="26.5" cy="10.5" r="6.2" fill="#3B3486"/><path d="M27.5 24L15 55" stroke="#3B3486" stroke-width="9" stroke-linecap="round"/><circle cx="40.8" cy="16.5" r="4.6" fill="#B9B3E3"/><path d="M39.9 27.8L49.5 55" stroke="#B9B3E3" stroke-width="7.4" stroke-linecap="round"/><path d="M20.4 41.5H44.7" stroke="#F4B48C" stroke-width="5" stroke-linecap="round"/></svg>';
+var WD = ['日', '一', '二', '三', '四', '五', '六'];
+var CAL_COLORS = ['#3B3486', '#A4552A', '#2F7D5B', '#5B5E73', '#8A7FD6', '#E39A6E', '#1C1F33'];
+
+/** 呼叫伺服器（Apps Script）；本機示範版改呼叫 MockApi */
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (resolve, reject) {
+    if (window.API_URL) {
+      // 放在 abbyaisimple.com 的版本：不帶 Google 登入，直接打 Apps Script
+      fetch(API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+        .then(function (res) { return res.json(); })
+        .then(function (j) { if (j.ok) resolve(j.result); else reject(new Error(j.error || '發生錯誤')); })
+        .catch(function () { reject(new Error('連線不穩，請重新整理後再試一次。')); });
+    } else if (window.google && google.script && google.script.run) {
+      var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e); });
+      r[fn].apply(r, args);
+    } else if (window.MockApi && MockApi[fn]) {
+      setTimeout(function () { try { resolve(MockApi[fn].apply(null, args)); } catch (e) { reject(e); } }, 120);
+    } else reject(new Error('找不到伺服器'));
+  });
+}
+function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function fmtMin(m) { return Math.floor(m / 60) + ':' + pad(m % 60); }
+function hhmm(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+function toMin(s) { if (typeof s === 'number') return s; var m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+function dsParts(ds) { var p = ds.split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
+function wdOf(ds) { var p = dsParts(ds); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+function fmtDate(ds) { var p = dsParts(ds); return p.m + '/' + p.d + '（' + WD[wdOf(ds)] + '）'; }
+function errText(e) { return (e && e.message) ? e.message.replace(/^Error:\s*/, '') : String(e); }
+function $(s, el) { return (el || document).querySelector(s); }
+function toast(msg) {
+  var t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+function copyText(text) {
+  function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+  toast('已複製，可以直接貼到 LINE 或 Email');
+}
+function openModal(id) { $('#' + id).classList.add('show'); }
+function closeModal(id) { $('#' + id).classList.remove('show'); }
+document.addEventListener('click', function (e) {
+  if (e.target.classList && e.target.classList.contains('modal')) e.target.classList.remove('show');
+  if (e.target.classList && e.target.classList.contains('xbtn')) e.target.closest('.modal').classList.remove('show');
+});
+function timeOptions(from, to, sel) {
+  var h = '';
+  for (var m = from; m <= to; m += 30) h += '<option value="' + hhmm(m) + '"' + (m === sel ? ' selected' : '') + '>' + fmtMin(m) + '</option>';
+  return h;
+}
+function calColor(name, map) { if (!(name in map)) map[name] = CAL_COLORS[Object.keys(map).length % CAL_COLORS.length]; return map[name]; }
+
+/** 學校行事小標籤：寒暑假一律藍色，其他依類別上色 */
+function chipHtml(t) { return '<span class="chip t-' + t.type + (/寒假|暑假/.test(t.chip) ? ' is-break' : '') + '">' + esc(t.chip) + '</span>'; }
+/** 文字列表上色：全天綠字、時段杏桃字、學校行事藍色小字（複製出去仍是純文字） */
+function linesHtml(lines, empty) {
+  if (!lines.length) return esc(empty);
+  return lines.map(function (ln) {
+    var m = /^(\d{1,2}\/\d{1,2}（.）)(.*?)(　.*)?$/.exec(ln);
+    if (!m) return esc(ln);
+    return esc(m[1]) + '<span class="' + (m[2] === '全天' ? 'l-full' : 'l-part') + '">' + esc(m[2]) + '</span>' + (m[3] ? '<span class="l-tag">' + esc(m[3]) + '</span>' : '');
+  }).join('\n');
+}
+/** 格子裡的時段文字：全天只寫「全天」，部分空檔寫實際時段 */
+function slotHtml(d) {
+  if (d.status === 'closed') return '';
+  if (d.status === 'full') return '<div class="slot">全天</div>';
+  // 同一行顯示；格子太窄（手機）才在「-」後面換行
+  return d.free.map(function (f) { return '<div class="slot">' + fmtMin(f[0]) + '-<wbr>' + fmtMin(f[1]) + '</div>'; }).join('');
+}
+
+/**
+ * 畫月曆：一次一個月，上個月／下個月切換。最近三個月可預約；
+ * 之後的月份（data.outlook）只列國定假日與學校行事，不能點。
+ * opts.admin=true 顯示行程與原因；opts.onDay(day) 點日期
+ */
+function renderCalendar(el, data, opts) {
+  opts = opts || {};
+  var byDate = {}; data.days.forEach(function (d) { byDate[d.date] = d; });
+  (data.outlook || []).forEach(function (d) { byDate[d.date] = d; });
+  var bookEnd = dsParts(data.rangeEnd);
+  var colorMap = {};
+  var months = [], p = dsParts(data.rangeStart), e = dsParts(data.outlookEnd || data.rangeEnd);
+  for (var y = p.y, m = p.m; y < e.y || (y === e.y && m <= e.m); m === 12 ? (y++, m = 1) : m++) months.push([y, m]);
+  var idx = Math.max(0, Math.min(months.length - 1, el._month || 0));
+  el._month = idx;
+  var ym = months[idx];
+  var isOutlook = ym[0] > bookEnd.y || (ym[0] === bookEnd.y && ym[1] > bookEnd.m);
+  var html = '<div class="calnav">' +
+    '<button class="navbtn" type="button" data-nav="-1"' + (idx === 0 ? ' disabled' : '') + ' aria-label="上個月">← 上個月</button>' +
+    '<div class="caltitle"><div class="ym"><span class="n">' + ym[0] + '</span> 年 <span class="n">' + ym[1] + '</span> 月</div><div class="sub">' + (isOutlook ? '僅供參考：列出國定假日與學校行事' : '近三個月可直接預約') + '</div></div>' +
+    '<button class="navbtn" type="button" data-nav="1"' + (idx === months.length - 1 ? ' disabled' : '') + ' aria-label="下個月">下個月 →</button></div>';
+  if (isOutlook) html += '<div class="outlook-note">' + (opts.admin ? '三個月以後還沒開放線上預約，客戶看到的就是這個畫面。' : '這個月份還沒開放線上預約，想安排課程歡迎直接與我聯絡，我們一起找時間。') + '</div>';
+  html += '<div class="cal"><div class="wk">' + ['週一', '週二', '週三', '週四', '週五', '週六', '週日'].map(function (w, i) { return '<div' + (i > 4 ? ' class="we"' : '') + '>' + w + '</div>'; }).join('') + '</div><div class="days">';
+  var first = ym[0] + '-' + pad(ym[1]) + '-01';
+  var lead = (wdOf(first) + 6) % 7, count = 0;
+  for (var i = 0; i < lead; i++, count++) html += '<div class="cell blank"></div>';
+  var last = new Date(Date.UTC(ym[0], ym[1], 0)).getUTCDate();
+  for (var dd = 1; dd <= last; dd++, count++) {
+    var ds = ym[0] + '-' + pad(ym[1]) + '-' + pad(dd), d = byDate[ds];
+    if (!d) { html += '<div class="cell closed"><span class="dn">' + dd + '</span></div>'; continue; }
+    if (d.status === 'outlook') {
+      html += '<div class="cell outlook' + (d.wd === 0 || d.wd === 6 ? ' we' : '') + '" aria-label="' + fmtDate(ds) + '"><span class="dn">' + dd + '</span>';
+      if (d.holiday) html += '<span class="chip t-holiday">' + esc(d.holiday) + '</span>';
+      d.tags.filter(function (t) { return t.chip; }).forEach(function (t) { html += chipHtml(t); });
+      html += '</div>';
+      continue;
+    }
+    var cls = ['cell', d.status];
+    if (d.date === data.today) cls.push('today');
+    var clickable = opts.admin || d.status !== 'closed';
+    if (!opts.admin && clickable) cls.push('open');
+    html += '<div class="' + cls.join(' ') + '" data-date="' + ds + '"' + (clickable ? ' role="button" tabindex="0" aria-label="' + fmtDate(ds) + '"' : ' aria-label="' + fmtDate(ds) + ' 無法預約"') + '>';
+    html += '<span class="dn">' + dd + '</span>';
+    d.tags.filter(function (t) { return t.chip; }).forEach(function (t) { html += chipHtml(t); });
+    html += slotHtml(d);
+    if (opts.admin) {
+      if (d.status === 'closed' && d.reason && d.reason !== 'past' && d.reason !== 'weekend') html += '<div class="why">' + esc(d.reasonText) + '</div>';
+      var evs = [];
+      (d.bookings || []).forEach(function (b) { evs.push('<div class="ev ' + (b.status === 'pending' ? 'pend' : 'conf') + '">' + (b.status === 'pending' ? '待確認｜' : '已預約｜') + esc(b.school) + '</div>'); });
+      (d.blocks || []).forEach(function (b) {
+        evs.push('<div class="ev blk">' + (b.allDay ? (b.type === 'holiday' ? '假日' : '整天屏蔽') : '屏蔽 ' + fmtMin(toMin(b.start)) + '-' + fmtMin(toMin(b.end))) + (b.note ? '｜' + esc(b.note) : '') + '</div>');
+      });
+      (d.items || []).filter(function (it) { return !it.bookingId; }).forEach(function (it) {
+        evs.push('<div class="ev" title="' + esc(it.calendar + '｜' + it.title) + '"><span class="dot" style="background:' + calColor(it.calendar, colorMap) + '"></span>' +
+          (it.allDay ? '<b>整天</b>' : '<b>' + fmtMin(toMin(it.start)) + '</b>') + esc(it.title) + '</div>');
+      });
+      if (evs.length > 4) evs = evs.slice(0, 3).concat(['<div class="ev more">還有 ' + (evs.length - 3) + ' 筆</div>']);
+      if (evs.length) html += '<div class="evs">' + evs.join('') + '</div>';
+    }
+    html += '</div>';
+  }
+  while (count % 7) { html += '<div class="cell blank"></div>'; count++; }
+  html += '</div></div>';
+  el.innerHTML = html;
+  el.querySelectorAll('[data-nav]').forEach(function (b) {
+    b.addEventListener('click', function () { el._month = idx + (+b.getAttribute('data-nav')); renderCalendar(el, data, opts); });
+  });
+  el.querySelectorAll('.cell[role=button]').forEach(function (c) {
+    function go() { if (opts.onDay) opts.onDay(byDate[c.getAttribute('data-date')]); }
+    c.addEventListener('click', go);
+    c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+  });
+  return colorMap;
+}
+</script>
+
+<script>
+var BOOT = (function(){var h=new URLSearchParams(location.hash.slice(1));return {id:h.get("id")||"",t:h.get("t")||"",d:h.get("d")||""};})();
+$('#logo').innerHTML = LOGO_SVG;
+function rows(b) {
+  return '<dl class="kv">' + [['日期', b.dateText], ['時間', b.timeText], ['形式', b.modeText], ['學校', b.school], ['聯絡人', b.contact], ['電話／Email', b.reach],
+    ['主題', b.topic], ['人數', b.people || '—'], ['地點', b.address || '—'], ['備註', b.note || '—'], ['狀態', b.statusText]]
+    .map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
+}
+function show(b, result) {
+  var h = rows(b);
+  if (result) h += '<div class="msg ' + (result.ok ? 'ok' : 'err') + '">' + esc(result.ok ? result.messages.join('\n') : result.msg).replace(/\n/g, '<br>') + '</div>';
+  if (b.status === 'pending') {
+    var a = BOOT.d === 'reject' ? 'secondary' : 'primary', r = BOOT.d === 'reject' ? 'primary' : 'secondary';
+    h += '<div class="actions" style="margin-top:12px"><button class="abby-btn abby-btn-' + a + '" id="ok">批准</button><button class="abby-btn abby-btn-' + r + '" id="no">拒絕</button></div>' +
+      '<p class="sub" style="margin-top:10px">批准：自動在行事曆建立這場研習、寄確認信給客戶、月曆改為已預約。拒絕：解除保留，時段恢復為空檔。</p>';
+  }
+  $('#box').innerHTML = h;
+  if (b.status === 'pending') {
+    $('#ok').onclick = function () { decide('approve', this); };
+    $('#no').onclick = function () { decide('reject', this); };
+  }
+}
+function decide(d, btn) {
+  btn.disabled = true; btn.textContent = '處理中…';
+  api('api_reviewDecide', BOOT.id, BOOT.t, d).then(function (r) { show(r.booking || {}, r); })
+    .catch(function (e) { $('#box').innerHTML = '<div class="msg err">' + esc(errText(e)) + '</div>'; });
+}
+api('api_reviewData', BOOT.id, BOOT.t).then(function (b) { show(b); })
+  .catch(function (e) { $('#box').innerHTML = '<div class="msg err">' + esc(errText(e)) + '</div>'; });
+</script>
+</body>
+</html>
