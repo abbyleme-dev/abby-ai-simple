@@ -354,6 +354,9 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--abby-indigo);out
 .cell.partial::before{display:none}
 .cell.partial .slot{background:var(--abby-apricot-soft);border-radius:6px;padding:2px 7px}
 .legend .lg-part{background:linear-gradient(var(--abby-apricot-soft),var(--abby-apricot-soft)) center/14px 8px no-repeat #fff;border-color:var(--abby-line)!important;box-shadow:none}
+.abby fieldset.icl,fieldset.icl{border:1px solid var(--abby-lavender,#E6E3F7);border-radius:12px;padding:12px 14px;margin:4px 0;display:flex;flex-direction:column;gap:10px}
+fieldset.icl legend{font-weight:700;color:#3B3486;padding:0 6px}
+fieldset.icl .abby-btn{align-self:flex-start}
 </style>
 
 </head>
@@ -465,8 +468,20 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--abby-indigo);out
     <form class="form" id="stForm">
       <label>Apple 行事曆公開連結（一行一個，格式：名稱｜網址）
         <textarea name="icsUrls" rows="6" placeholder="工作｜webcal://p52-caldav.icloud.com/published/2/……&#10;私人 | 玩樂｜webcal://……"></textarea>
-        <span class="sub">網址只存在這裡，客戶看不到。研習確認後建立的行程會寫進下面的 Google 行事曆，再顯示在 Apple 行事曆裡。</span>
+        <span class="sub">網址只存在這裡，客戶看不到。</span>
       </label>
+      <fieldset class="icl">
+        <legend>批准後，研習寫進哪個 Apple 行事曆</legend>
+        <div class="row">
+          <label>行事曆名稱<input name="icloudName" placeholder="工作"></label>
+          <label>Apple ID（登入 iCloud 的 Email）<input name="icloudUser" type="email" autocomplete="off"></label>
+        </div>
+        <label>App 專用密碼<input name="icloudPass" type="password" autocomplete="new-password" placeholder="xxxx-xxxx-xxxx-xxxx"></label>
+        <span class="sub" id="icPassNote"></span>
+        <label>行事曆網址（Claude 會幫你查好）<input name="icloudUrl" placeholder="https://pXX-caldav.icloud.com/…/calendars/…/"></label>
+        <button class="abby-btn abby-btn-secondary sm" type="button" id="btnIcTest">測試連線</button>
+        <span class="msg" id="icMsg"></span>
+      </fieldset>
       <label>直接讀取的 Google 行事曆（一行一個；primary＝這個 Google 帳號的主要行事曆）
         <textarea name="googleCalendarIds" rows="2"></textarea>
       </label>
@@ -846,6 +861,8 @@ $('#btnSet').addEventListener('click', function () {
     $('#stLinks').innerHTML = (s.adminUrl ? '後台網址（手機、電腦都用這個，請勿外流）：<br><code style="word-break:break-all">' + esc(s.adminUrl) + '</code><br>' : '') +
       (s.sheetUrl ? '<a href="' + esc(s.sheetUrl) + '" target="_blank" rel="noopener">打開資料試算表（學校行事可在這裡修改）</a>' : '');
     $('#stMsg').className = 'msg';
+    $('#icPassNote').textContent = s.icloudPassSet ? '已設定密碼（留白＝沿用；要換才重新貼上）' : '還沒設定：到 account.apple.com →「登入與安全性」→「App 專用密碼」產生一組，貼在這裡。';
+    $('#icMsg').className = 'msg'; $('#icMsg').textContent = '';
     openModal('setModal');
   });
 });
@@ -853,9 +870,25 @@ $('#stForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target, s = {};
   ['icsUrls', 'googleCalendarIds', 'notifyEmail', 'homeAddress', 'confirmSubject', 'confirmBody', 'rejectBody', 'sessionKeywords', 'countKeywords',
-   'ignoreCalendars', 'allDayIgnoreCalendars', 'minSlot', 'holdHours', 'publicUrl'].forEach(function (k) { s[k] = f[k].value; });
+   'ignoreCalendars', 'allDayIgnoreCalendars', 'minSlot', 'holdHours', 'publicUrl', 'icloudName', 'icloudUser', 'icloudPass', 'icloudUrl'].forEach(function (k) { s[k] = f[k].value; });
   s.rejectMail = f.rejectMail.checked;
-  api('api_saveSettings', KEY, s).then(function (r) { $('#stMsg').className = 'msg ok'; $('#stMsg').textContent = r.msg + '按「同步行事曆」套用新的行事曆連結。'; load(); });
+  api('api_saveSettings', KEY, s).then(function (r) {
+    f.icloudPass.value = '';
+    if (s.icloudPass) $('#icPassNote').textContent = '已設定密碼（留白＝沿用；要換才重新貼上）';
+    $('#stMsg').className = 'msg ok'; $('#stMsg').textContent = r.msg + '按「同步行事曆」套用新的行事曆連結。'; load();
+  });
+});
+$('#btnIcTest').addEventListener('click', function () {
+  var m = $('#icMsg'); m.className = 'msg ok'; m.textContent = '先儲存設定，再測試中…';
+  var f = $('#stForm'), s = {};
+  ['icsUrls', 'googleCalendarIds', 'notifyEmail', 'homeAddress', 'confirmSubject', 'confirmBody', 'rejectBody', 'sessionKeywords', 'countKeywords',
+   'ignoreCalendars', 'allDayIgnoreCalendars', 'minSlot', 'holdHours', 'publicUrl', 'icloudName', 'icloudUser', 'icloudPass', 'icloudUrl'].forEach(function (k) { s[k] = f[k].value; });
+  s.rejectMail = f.rejectMail.checked;
+  api('api_saveSettings', KEY, s).then(function () {
+    f.icloudPass.value = '';
+    return api('api_testIcloud', KEY);
+  }).then(function (r) { m.className = 'msg ' + (r.ok ? 'ok' : 'err'); m.textContent = r.msg; if (r.ok) $('#icPassNote').textContent = '已設定密碼（留白＝沿用；要換才重新貼上）'; })
+    .catch(function (err) { m.className = 'msg err'; m.textContent = '失敗：' + errText(err); });
 });
 
 load();
